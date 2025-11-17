@@ -1,14 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestion d'appel</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h2>Gestion d'appel</h2>
+{% block title %}Accueil{% endblock %}
 
-    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
-</body>
-</html>
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Bienvenue</h1>
+    <p class="lead">Application de gestion d'appel des étudiants.</p>
+
+    <a class="btn btn-primary btn-lg mt-3" href="{{ url_for('main.appel') }}">
+        Commencer l'appel
+    </a>
+</div>
+{% endblock %}
