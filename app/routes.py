@@ -8,5 +8,13 @@ def index():
 
 @main.route('/appel')
 def appel():
-    etudiants = []  # pour l'instant, liste vide
+    etudiants = [ # exemple d'étudiants
+        {
+        'nom': 'TRALALERO',
+         'prenom': 'Tralala',
+         'photo': 'tralalero.png',
+         'groupe': 'Brainrotland'
+        }
+    ]
+
     return render_template('appel.html', etudiants=etudiants)
