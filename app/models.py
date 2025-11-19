@@ -13,6 +13,7 @@ class Student(db.Model):
     last_name = db.Column("nom", db.String(100))       # "nom" dans SQL -> last_name en Python
     
     status = db.Column(db.String(20), default='non_defini')
+    photo = db.Column(db.String(120), default='katenkyokotsu.jpg')
 
     def __repr__(self):
         return f'<Student {self.first_name} {self.last_name}>'

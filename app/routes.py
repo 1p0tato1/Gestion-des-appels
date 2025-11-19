@@ -59,10 +59,12 @@ def appel(student_id):
         else:
             # S'il n'y a pas de suivant, l'appel est terminé
             return redirect(url_for('main.roll_call_finished'))
-
+        
+    previous_student = Student.query.filter(Student.id < student_id).order_by(Student.id.desc()).first()
+    next_student = Student.query.filter(Student.id > student_id).order_by(Student.id.asc()).first()
     # 4. Si c'est une requête GET (simple affichage de la page)
     # On affiche simplement le template avec l'étudiant actuel
-    return render_template('appel.html', student=student)
+    return render_template('appel.html', student=student,previous_student=previous_student,next_student=next_student)
 
 #
 # --- ROUTE 3 : Fin de l'appel ---

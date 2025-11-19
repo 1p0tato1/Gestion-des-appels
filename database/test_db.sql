@@ -28,6 +28,7 @@ CREATE TABLE `Students` (
   `nom` varchar(100) NOT NULL,
   `prenom` varchar(100) NOT NULL,
   `status` varchar(20) NOT NULL DEFAULT 'non_defini',
+  `photo` varchar(120) NOT NULL DEFAULT 'katenkyokotsu.jpg',
   PRIMARY KEY (`ID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -39,12 +40,12 @@ CREATE TABLE `Students` (
 LOCK TABLES `Students` WRITE;
 /*!40000 ALTER TABLE `Students` DISABLE KEYS */;
 INSERT INTO `Students` VALUES
-(1,'Scappaticci','Lisa','non-défini'),
-(2,'Ruggiero','Hugo','non-défini'),
-(3,'Picouet','Romane','non-défini'),  
-(4,'Fayala','Hakim','non-défini'),
-(5,'Leuthereau','Martin','non-défini'),
-(6,'Fajou','Naémy','non-défini')
+(1,'Scappaticci','Lisa','non-défini','katenkyokotsu.jpg'),
+(2,'Ruggiero','Hugo','non-défini','ichigo.jpg'),
+(3,'Picouet','Romane','non-défini','zaraki.jpg'),  
+(4,'Fayala','Hakim','non-défini','zankanotachi.jpg'),
+(5,'Leuthereau','Martin','non-défini','ichimonji.jpg'),
+(6,'Fajou','Naémy','non-défini','benihimearatame.jpg')
 ;
 /*!40000 ALTER TABLE `Students` ENABLE KEYS */;
 UNLOCK TABLES;

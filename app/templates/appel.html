@@ -1,47 +1,156 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card text-center shadow">
-                
-                <div class="card-header">
-                    Faire l'appel (ID: {{ student.id }})
+
+<style>
+    /* 1. Fond de la page plus doux */
+    body {
+        background-color: #f4f6f9; 
+    }
+
+    /* 2. La Carte Principale */
+    .card-appel {
+        border: none; /* Enlève la bordure grise moche */
+        border-radius: 20px; /* Coins très arrondis */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Ombre portée élégante */
+        overflow: hidden; /* Pour que rien ne dépasse */
+        transition: transform 0.3s ease;
+    }
+
+    /* 3. Le Nom de l'étudiant */
+    .student-name {
+        font-weight: 800; /* Très gras */
+        color: #2c3e50;
+        letter-spacing: -1px;
+    }
+
+    /* 4. Les Gros Boutons d'action (Présent/Absent) */
+    .btn-action {
+        border-radius: 50px; /* Forme de pilule */
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out; /* Animation fluide */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Effet au survol des boutons */
+    .btn-action:hover {
+        transform: translateY(-3px); /* Le bouton remonte un peu */
+        box-shadow: 0 7px 14px rgba(0,0,0,0.15); /* L'ombre grandit */
+    }
+    
+    .btn-action:active {
+        transform: translateY(1px); /* Clic : le bouton s'enfonce */
+    }
+
+    /* 5. Les petits boutons de navigation */
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+    
+    /* 6. Badge de statut */
+    .status-indicator {
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: #e9ecef;
+        display: inline-block;
+        margin-top: 10px;
+    }
+    .student-photo {
+        width: 150px;        /* Largeur fixe */
+        height: 150px;       /* Hauteur fixe */
+        object-fit: cover;   /* Coupe l'image proprement si elle n'est pas carrée */
+        border-radius: 50%;  /* Rend l'image parfaitement ronde */
+        border: 5px solid white; /* Bordure blanche élégante */
+    }
+</style>
+
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        
+        <div class="card card-appel bg-white">
+            
+            <div class="card-body p-5">
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    
+                    {% if previous_student %}
+                        <a href="{{ url_for('main.appel', student_id=previous_student.id) }}" 
+                           class="btn btn-outline-primary nav-btn">
+                           <i class="bi bi-arrow-left"></i> Précédent
+                        </a>
+                    {% else %}
+                        <button class="btn btn-outline-secondary nav-btn" disabled>
+                            <i class="bi bi-arrow-left"></i> Précédent
+                        </button>
+                    {% endif %}
+
+                    <small class="text-muted text-uppercase fw-bold">Étudiant #{{ student.id }}</small>
+
+                    {% if next_student %}
+                        <a href="{{ url_for('main.appel', student_id=next_student.id) }}" 
+                           class="btn btn-outline-primary nav-btn">
+                           Suivant <i class="bi bi-arrow-right"></i>
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('main.roll_call_finished') }}" 
+                           class="btn btn-outline-success nav-btn">
+                           Terminer <i class="bi bi-check-lg"></i>
+                        </a>
+                    {% endif %}
                 </div>
 
-                <div class="card-body">
-                    <h1 class="card-title display-4 mb-4">
-                        {{ student.first_name }} {{ student.last_name }}
-                    </h1>
-
-                    <p class="card-text lead">Est-il présent ou absent ?</p>
-
-                    <form method="POST">
-                        
-                        <div class="d-flex justify-content-center gap-3">
-                            
-                            <button type="submit" name="status" value="présent" class="btn btn-success btn-lg px-5">
-                                <i class="bi bi-check-circle"></i> Présent
-                            </button>
-
-                            <button type="submit" name="status" value="absent" class="btn btn-danger btn-lg px-5">
-                                <i class="bi bi-x-circle"></i> Absent
-                            </button>
-                            
-                        </div>
-
-                    </form>
+               <div class="text-center mb-5">
+    
+            <div class="mb-4">
+                <img src="{{ url_for('static', filename='img/' + student.photo) }}" 
+                    alt="Photo de {{ student.first_name }}"class="student-photo shadow-lg">
+            </div>
+            <h6 class="text-muted text-uppercase mb-2">Fiche Étudiant</h6>
+            <h1 class="display-4 student-name mb-3">
+                {{ student.first_name }} <span class="text-primary">{{ student.last_name }}</span>
+            </h1>
+                    
+                    <div class="status-indicator">
+                        Statut actuel : 
+                        {% if student.status == 'présent' %}
+                            <span class="text-success fw-bold">Présent</span>
+                        {% elif student.status == 'absent' %}
+                            <span class="text-danger fw-bold">Absent</span>
+                        {% else %}
+                            <span class="text-muted">Non défini</span>
+                        {% endif %}
                     </div>
-
-                <div class="card-footer text-muted">
-                    Statut enregistré : <strong>{{ student.status }}</strong>
                 </div>
+
+                <form method="POST" action="">
+                    <div class="d-grid gap-3 d-sm-flex justify-content-center">
+                        
+                        <button type="submit" name="status" value="présent" class="btn btn-success btn-action btn-lg px-5 py-3 flex-grow-1">
+                            <i class="bi bi-check-circle-fill me-2"></i> PRÉSENT
+                        </button>
+
+                        <button type="submit" name="status" value="absent" class="btn btn-danger btn-action btn-lg px-5 py-3 flex-grow-1">
+                            <i class="bi bi-x-circle-fill me-2"></i> ABSENT
+                        </button>
+
+                    </div>
+                </form>
 
             </div>
+            
+            <div class="progress" style="height: 5px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: {{ (student.id / 5) * 100 }}%;"></div>
+            </div>
         </div>
+
     </div>
 </div>
+
 {% endblock %}
 
 {% block scripts %}
