@@ -4,10 +4,8 @@ from flask import Blueprint
 from . import db
 from .models import Student
 
-# ... (vos autres routes comme index, login...)
 
-# -----------------------------------------------
-# LOGIQUE D'APPEL (votre nouvelle fonctionnalité)
+# ROUTES POUR L'APPEL DES ÉTUDIANTS
 main = Blueprint('main', __name__)
 
 @main.route('/')
@@ -15,11 +13,11 @@ def index():
     return render_template('index.html')
 
 #
-# --- ROUTE 1 : Démarrer l'appel ---
+# ROUTE 1 : Démarrer l'appel
 #
 @main.route('/appel')
 def start_appel():
-    # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer
+    # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer ?
     # Student.query.update({Student.status: 'non_defini'})
     # db.session.commit()
 
@@ -32,9 +30,8 @@ def start_appel():
     
     return "Il n'y a aucun étudiant dans la base de données.", 404
 
-#
-# --- ROUTE 2 : La page d'appel (GET et POST) ---
-#
+
+# ROUTE 2 : La page d'appel (GET et POST)
 @main.route('/appel/<int:student_id>', methods=['GET', 'POST'])
 def appel(student_id):
     # 1. Trouver l'étudiant actuel, ou afficher une erreur 404
@@ -66,12 +63,9 @@ def appel(student_id):
     # On affiche simplement le template avec l'étudiant actuel
     return render_template('appel.html', student=student,previous_student=previous_student,next_student=next_student)
 
-#
-# --- ROUTE 3 : Fin de l'appel ---
-#
+
+# ROUTE 3 : Fin de l'appel
 @main.route('/appel/termine')
 def roll_call_finished():
-    # Vous pouvez créer un template "termine.html"
-    # ou juste retourner du texte.
     all_students = Student.query.all()
     return render_template('termine.html', students=all_students)

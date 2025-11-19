@@ -1,9 +1,9 @@
 # app/models.py
-from . import db # Importe l'instance 'db' créée dans __init__.py
+from . import db # Importer l'instance 'db' créée dans __init__.py
 
-# Exemple de modèles (à adapter)
+# Exemple de modèles
 class Student(db.Model):
- # On force le nom de la table pour qu'il corresponde à votre SQL
+ # On force le nom de la table pour qu'il corresponde à notre SQL
     __tablename__ = 'Students'
 
     # On mappe les colonnes de la BDD (gauche) vers les variables Python (droite)
