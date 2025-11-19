@@ -17,86 +17,18 @@
     Aucun étudiant à afficher pour le moment.
 </div>
 {% else %}
-
-<!-- Zone d'affichage de l'étudiant courant -->
-<div id="student-card" class="card mb-4">
-    <div class="card-body">
-        <h5 id="student-name" class="card-title"></h5>
-        <p id="student-info" class="card-text text-muted"></p>
-    </div>
-</div>
-
-<!-- Bouttons de navigation -->
-<div class="d-flex gap-2">
-    <button id="btn-next" type="button" class="btn btn-primary">Suivant →</button>
-</div>
+#À compléter plus tard
+{% endif %}
 
 <script>
-    // Récupère la liste d'étudiants fournie par le serveur (JSON safe)
-    const etudiants = {{ etudiants|tojson | safe }} || [];
-    let currentIndex = 0;
-
-    const btnPrev = document.getElementById('btn-previous');
-    const btnNext = document.getElementById('btn-next');
-    const nameEl = document.getElementById('student-name');
-    const infoEl = document.getElementById('student-info');
-
-    function updateUI() {
-        if (!etudiants.length) {
-            nameEl.textContent = 'Aucun étudiant';
-            infoEl.textContent = '';
-            btnPrev.setAttribute('disabled', 'disabled');
-            btnNext.setAttribute('disabled', 'disabled');
-            btnPrev.classList.add('disabled');
-            btnNext.classList.add('disabled');
-            return;
-        }
-
-        const student = etudiants[currentIndex];
-        nameEl.textContent = student.nom || student.name || ('Étudiant ' + (currentIndex + 1));
-        let extra = [];
-        if (student.prenom) extra.push(student.prenom);
-        if (student.numero) extra.push('N° ' + student.numero);
-        infoEl.textContent = extra.join(' • ');
-
-        // Gestion du bouton Précédent
-        if (currentIndex <= 0) {
-            btnPrev.setAttribute('disabled', 'disabled');
-            btnPrev.classList.add('disabled');
-        } else {
-            btnPrev.removeAttribute('disabled');
-            btnPrev.classList.remove('disabled');
-        }
-
-        // Gestion du bouton Suivant
-        if (currentIndex >= etudiants.length - 1) {
-            btnNext.setAttribute('disabled', 'disabled');
-            btnNext.classList.add('disabled');
-        } else {
-            btnNext.removeAttribute('disabled');
-            btnNext.classList.remove('disabled');
-        }
-    }
-
-    // Événements
-    btnPrev.addEventListener('click', function () {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateUI();
+    // Gestion du bouton Précédent
+    document.getElementById('btn-previous').addEventListener('click', function() {
+        // Retour à l'étudiant précédent
+        if (window.currentStudentIndex > 0) {
+            window.currentStudentIndex--;
+            // À compléter avec la logique de navigation réelle
         }
     });
-
-    btnNext.addEventListener('click', function () {
-        if (currentIndex < etudiants.length - 1) {
-            currentIndex++;
-            updateUI();
-        }
-    });
-
-    // Initialisation
-    document.addEventListener('DOMContentLoaded', updateUI);
 </script>
-
-{% endif %}
 
 {% endblock %}
