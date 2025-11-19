@@ -100,7 +100,7 @@
                                             </span>
                                         {% else %}
                                             <span class="badge-status badge-null">
-                                                ? Non défini
+                                                Non défini
                                             </span>
                                         {% endif %}
                                     </td>
@@ -115,12 +115,16 @@
                 </div>
                 
                 <div class="card-footer bg-light p-4 text-center border-0">
-                    <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-footer me-2">
+                    <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-footer">
                         <i class="bi bi-house-door-fill me-2"></i> Accueil
                     </a>
                     
                     <a href="{{ url_for('main.start_appel') }}" class="btn btn-outline-primary btn-footer">
                         <i class="bi bi-arrow-repeat me-2"></i> Recommencer
+                    </a>
+
+                    <a href="#" class="btn btn-success btn-footer">
+                        <i class="bi bi-arrow-repeat me-2"></i> Valider
                     </a>
                 </div>
 
