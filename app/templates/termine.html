@@ -3,17 +3,8 @@
 {% block content %}
 
 <style>
-    body { background-color: #f4f6f9; }
-
-    .card-summary {
-        border: none;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        overflow: hidden; /* Important pour le header coloré */
-    }
-
     .summary-header {
-        background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%); /* Dégradé vert */
+        background: linear-gradient(to top, #1cc88a 0%, #13855c 100%); /* Dégradé vert */
         color: white;
         padding: 40px 20px;
         text-align: center;
@@ -58,12 +49,11 @@
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
             
-            <div class="card card-summary bg-white mb-4">
+            <div class="card card-main">
                 
                 <div class="summary-header">
                     <div class="display-1 mb-2"><i class="bi bi-check-circle-fill"></i></div>
                     <h2 class="fw-bold">Appel Terminé !</h2>
-                    <p class="mb-0 opacity-75">Toutes les données ont été enregistrées avec succès.</p>
                 </div>
 
                 <div class="card-body p-4 p-md-5">
@@ -74,16 +64,13 @@
                         <table class="table custom-table text-center">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
                                     <th class="text-start">Étudiant</th>
                                     <th>Statut</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for student in students %}
-                                <tr>
-                                    <td class="text-muted">#{{ student.id }}</td>
-                                    
+                                <tr>                                    
                                     <td class="text-start">
                                         <span class="fw-bold text-dark">{{ student.last_name }}</span> 
                                         {{ student.first_name }}
@@ -115,16 +102,12 @@
                 </div>
                 
                 <div class="card-footer bg-light p-4 text-center border-0">
-                    <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-footer">
-                        <i class="bi bi-house-door-fill me-2"></i> Accueil
-                    </a>
-                    
-                    <a href="{{ url_for('main.start_appel') }}" class="btn btn-outline-primary btn-footer">
-                        <i class="bi bi-arrow-repeat me-2"></i> Recommencer
+                    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-action">
+                    Accueil
                     </a>
 
-                    <a href="#" class="btn btn-success btn-footer">
-                        <i class="bi bi-arrow-repeat me-2"></i> Valider
+                    <a href="#" class="btn btn-success btn-action">
+                    Valider
                     </a>
                 </div>
 

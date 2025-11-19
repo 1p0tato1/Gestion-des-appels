@@ -3,46 +3,11 @@
 {% block content %}
 
 <style>
-    /* 2. La Carte Principale */
-    .card-appel {
-        border: none; 
-        border-radius: 20px; 
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
-        overflow: hidden; 
-        transition: transform 0.3s ease;
-    }
-
     /* 3. Le Nom de l'étudiant */
     .student-name {
         font-weight: 800; 
         color: #2c3e50;
         letter-spacing: -1px;
-    }
-
-    /* 4. Les Gros Boutons d'action (Présent/Absent) */
-    .btn-action {
-        border-radius: 50px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        transition: all 0.2s ease-in-out; 
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-
-    /* Effet au survol des boutons */
-    .btn-action:hover {
-        transform: translateY(-3px); 
-        box-shadow: 0 7px 14px rgba(0,0,0,0.15); 
-    }
-    
-    .btn-action:active {
-        transform: translateY(1px); 
-    }
-
-    /* 5. Les petits boutons de navigation */
-    .nav-btn {
-        border-radius: 10px;
-        font-size: 0.9rem;
     }
     
     /* 6. Badge de statut */
@@ -66,7 +31,7 @@
 <div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
     <div class="col-md-8 col-lg-6">
         
-        <div class="card card-appel bg-white">
+        <div class="card card-main">
             
             <div class="card-body p-5">
 
@@ -121,12 +86,12 @@
                 <form method="POST" action="">
                     <div class="d-grid gap-3 d-sm-flex justify-content-center">
                         
-                        <button type="submit" name="status" value="présent" class="btn btn-success btn-action btn-lg px-5 py-3 flex-grow-1">
-                            <i class="bi bi-check-circle-fill me-2"></i> PRÉSENT
-                        </button>
-
                         <button type="submit" name="status" value="absent" class="btn btn-danger btn-action btn-lg px-5 py-3 flex-grow-1">
-                            <i class="bi bi-x-circle-fill me-2"></i> ABSENT
+                            ABSENT
+                        </button>
+                        
+                        <button type="submit" name="status" value="présent" class="btn btn-success btn-action btn-lg px-5 py-3 flex-grow-1">
+                            PRÉSENT
                         </button>
 
                     </div>
