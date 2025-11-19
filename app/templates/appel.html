@@ -1,17 +1,49 @@
 {% extends "base.html" %}
 
-{% block title %}Appel{% endblock %}
-
 {% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card text-center shadow">
+                
+                <div class="card-header">
+                    Faire l'appel (ID: {{ student.id }})
+                </div>
 
-<h2 class="mb-4">Appel du groupe</h2>
+                <div class="card-body">
+                    <h1 class="card-title display-4 mb-4">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </h1>
 
-{% if not etudiants %}
-<div class="alert alert-info text-center">
-    Aucun étudiant à afficher pour le moment.
+                    <p class="card-text lead">Est-il présent ou absent ?</p>
+
+                    <form method="POST">
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            
+                            <button type="submit" name="status" value="présent" class="btn btn-success btn-lg px-5">
+                                <i class="bi bi-check-circle"></i> Présent
+                            </button>
+
+                            <button type="submit" name="status" value="absent" class="btn btn-danger btn-lg px-5">
+                                <i class="bi bi-x-circle"></i> Absent
+                            </button>
+                            
+                        </div>
+
+                    </form>
+                    </div>
+
+                <div class="card-footer text-muted">
+                    Statut enregistré : <strong>{{ student.status }}</strong>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </div>
-{% else %}
-#À compléter plus tard
-{% endif %}
+{% endblock %}
 
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/appel.js') }}"></script>
 {% endblock %}

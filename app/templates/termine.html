@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-success">
+            <i class="bi bi-check-circle-fill"></i> Appel Terminé !
+        </h1>
+        <p class="lead text-muted">Tous les étudiants ont été traités.</p>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-house-door"></i> Retour à l'accueil
+            </a>
+            <a href="{{ url_for('main.start_appel') }}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-repeat"></i> Recommencer
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Récapitulatif de la séance</h4>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th class="text-center">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td><strong>{{ student.last_name }}</strong></td>
+                            <td>{{ student.first_name }}</td>
+                            <td class="text-center">
+                                {% if student.status == 'présent' %}
+                                    <span class="badge bg-success rounded-pill px-3">Présent</span>
+                                {% elif student.status == 'absent' %}
+                                    <span class="badge bg-danger rounded-pill px-3">Absent</span>
+                                {% else %}
+                                    <span class="badge bg-secondary rounded-pill px-3">Non défini</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">Aucun étudiant trouvé.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
