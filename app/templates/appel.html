@@ -60,10 +60,9 @@
         margin-top: 10px;
     }
     .student-photo {
-        width: 150px;        /* Largeur fixe */
-        height: 150px;       /* Hauteur fixe */
+        width: 175px;        /* Largeur fixe */
+        height: 175px;       /* Hauteur fixe */
         object-fit: cover;   /* Coupe l'image proprement si elle n'est pas carrée */
-        border-radius: 50%;  /* Rend l'image parfaitement ronde */
         border: 5px solid white; /* Bordure blanche élégante */
     }
 </style>
@@ -89,8 +88,6 @@
                         </button>
                     {% endif %}
 
-                    <small class="text-muted text-uppercase fw-bold">Étudiant #{{ student.id }}</small>
-
                     {% if next_student %}
                         <a href="{{ url_for('main.appel', student_id=next_student.id) }}" 
                            class="btn btn-outline-primary nav-btn">
@@ -110,7 +107,6 @@
                 <img src="{{ url_for('static', filename='img/' + student.photo) }}" 
                     alt="Photo de {{ student.first_name }}"class="student-photo shadow-lg">
             </div>
-            <h6 class="text-muted text-uppercase mb-2">Fiche Étudiant</h6>
             <h1 class="display-4 student-name mb-3">
                 {{ student.first_name }} <span class="text-primary">{{ student.last_name }}</span>
             </h1>
