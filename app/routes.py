@@ -68,4 +68,4 @@ def appel(student_id):
 @main.route('/appel/termine')
 def roll_call_finished():
     all_students = Student.query.all()
-    return render_template('termine.html', students=all_students)
+    return render_template('appel_termine.html', students=all_students)
