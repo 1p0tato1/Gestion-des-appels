@@ -10,7 +10,7 @@
         text-align: center;
     }
 
-    /* Style du tableau */
+    /* Tableau */
     .custom-table th {
         font-weight: 600;
         text-transform: uppercase;
@@ -72,11 +72,11 @@
                                     <td>
                                         {% if student.status == 'présent' %}
                                             <span class="badge-status badge-present">
-                                                <i class="bi bi-check-lg me-1"></i> Présent
+                                                Présent
                                             </span>
                                         {% elif student.status == 'absent' %}
                                             <span class="badge-status badge-absent">
-                                                <i class="bi bi-x-lg me-1"></i> Absent
+                                                Absent
                                             </span>
                                         {% else %}
                                             <span class="badge-status badge-null">
@@ -94,8 +94,7 @@
 
                 </div>
                 
-                <div class="card-footer bg-light p-4 text-center border-0">
-                    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-action">
+                <div class="card-footer bg-light p-4 border-0 d-flex justify-content-between">                    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-action">
                     Accueil
                     </a>
 

@@ -1,39 +1,48 @@
-    body {
-        background-color: snow;
-        font-family: 'Arial', sans-serif;
+.navbar-green {
+    background: linear-gradient(135deg, #13855c 0%, #1cc88a 100%);
+    color: white !important;
+}
+.navbar-green .navbar-brand {
+    color: white !important;
+}
+
+    
+body {
+    background-color: snow;
+    font-family: 'Arial', sans-serif;
+}
+
+.card-main {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background-color: white;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+/* Boutons type présent/absent */
+.btn-action {
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.15);
     }
 
-    .card-main {
-        border: none;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        background-color: white;
-        transition: transform 0.3s ease;
-        overflow: hidden;
+/* Effet au survol de ces boutons */
+.btn-action:hover {
+        transform: translateY(-3px); 
+        box-shadow: 0 7px 14px rgba(0,0,0,0.15); 
     }
+    
+.btn-action:active {
+    transform: translateY(1px); 
+}
 
-    /* Boutons type présent/absent */
-    .btn-action {
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s ease-in-out; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-        }
-
-    /* Effet au survol de ces boutons */
-    .btn-action:hover {
-            transform: translateY(-3px); 
-            box-shadow: 0 7px 14px rgba(0,0,0,0.15); 
-        }
-        
-    .btn-action:active {
-        transform: translateY(1px); 
+/* Boutons de navigation (précédent/suivant) */
+.nav-btn {
+        border-radius: 10px;
+        font-size: 0.9rem;
     }
-
-    /* Boutons de navigation (précédent/suivant) */
-    .nav-btn {
-            border-radius: 10px;
-            font-size: 0.9rem;
-        }
