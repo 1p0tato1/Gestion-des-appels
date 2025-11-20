@@ -4,13 +4,13 @@ from . import db # Importer l'instance 'db' créée dans __init__.py
 # Traduction de la BDD en python
 
 class users(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     email = db.Column(db.String(100))
     password_hash = db.Column(db.String(100))
     role = db.Column(db.String(100))
 
-class student(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+class students(db.Model):
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     first_name = db.Column(db.String(100), nullable=False)
     last_name = db.Column(db.String(100), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
@@ -24,13 +24,13 @@ class student_groups(db.Model):
     group_id = db.Column(db.Integer, db.ForeignKey("groups.id"), primary_key=True)
 
 class teachers(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
     first_name = db.Column(db.String(100), nullable=False)
     last_name = db.Column(db.String(100), nullable=False)
 
 class courses(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     teacher_id = db.Column(db.Integer, db.ForeignKey("teachers.id"))
     module_name = db.Column(db.String(100))
     start_time = db.Column(db.DateTime)
@@ -41,7 +41,7 @@ class course_groups(db.Model):
     group_id = db.Column(db.Integer, db.ForeignKey("groups.id"), primary_key=True)
 
 class attendance(db.Model):
-    id = db.Column(db.Integer, db.ForeignKey("courses.id"), primary_key=True)
+    id = db.Column(db.Integer, db.ForeignKey("courses.id"), primary_key=True, autoincrement=True)
     course_id = db.Column(db.Integer, db.ForeignKey("courses.id"), nullable=False)
     student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
     status = db.Column(db.String(100))
