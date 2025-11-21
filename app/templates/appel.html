@@ -35,11 +35,16 @@
         <div class="card card-main">
 
             <div id ="cards-container" class="card-body p-5">
+                
+                <!-- Navigation Précédent / Suivant -->
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="nav-prev" class="btn btn-outline-primary">Précédent</button>
+                    <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
+                </div>
 
                 <!-- Placeholder statique : JS mettra à jour ces éléments (évite de recréer des divs) -->
                 <div id="student-card" class="text-center mb-5">
-                    <div id="student-photo" class="mb-4">
-                    </div>
+                    <div id="student-photo" class="mb-4"></div> 
 
                     <h1 class="display-4 student-name mb-3">
                         <span id="student-first"></span> <span id="student-last" class="text-primary"></span>
@@ -48,12 +53,6 @@
                     <div class="status-indicator">
                         Statut actuel : <span id="student-status" class="text-muted">Non défini</span>
                     </div>
-                </div>
-
-                <!-- Navigation Précédent / Suivant -->
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <button id="nav-prev" class="btn btn-outline-secondary">Précédent</button>
-                    <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
                 </div>
 
                 <!-- Boutons Présent / Absent -->

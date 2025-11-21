@@ -59,10 +59,11 @@ function hideActionButtons() {
 }
 
 function renderCurrent() {
+    updateNavButtons()
     if (!students || students.length === 0) return;
     const student = students[currentIndex] || {};
     const status = student.currentStatus || null;
-
+    
     if (studentPhoto) studentPhoto.innerHTML = '';
     const photo = document.createElement('img');
     photo.className = 'student-img shadow-lg'; // à changer
@@ -105,6 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function nextStudent() {
     if (!students || students.length === 0) return;
+    if (currentIndex===students.length-1) {
+        showFinishedState();
+    }
     currentIndex = Math.min(currentIndex + 1, students.length - 1);
     updateProgress();
     renderCurrent();
@@ -139,4 +143,16 @@ function updateProgress() {
     const pct = total === 0 ? 0 : Math.round((currentIndex / total) * 100);
     progressBar.style.width = `${pct}%`;
     progressBar.setAttribute('aria-valuenow', String(pct));
+}
+
+function updateNavButtons() {
+    if (currentIndex === 0) {
+        navPrev.classList.remove('btn-outline-primary');
+        navPrev.classList.add('btn-outline-secondary');
+        navPrev.disabled = true;
+    } else {
+        navPrev.classList.remove('btn-outline-secondary');
+        navPrev.classList.add('btn-outline-primary');
+        navPrev.disabled = false;
+    }
 }
