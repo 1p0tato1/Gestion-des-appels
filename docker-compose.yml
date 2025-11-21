@@ -4,13 +4,15 @@ services:
   web:
     build: .
     ports:
-      - "5000:5000"   # Expose Flask sur localhost:5000
+      - "5000:5000"
     environment:
+      DB_HOST: db 
       DB_USER: root
       DB_PASSWORD: rootpass
       DB_NAME: ma_base
     depends_on:
-      - db
+      db:
+        condition: service_healthy 
 
   db:
     image: mariadb:11
@@ -19,6 +21,11 @@ services:
       MYSQL_ROOT_PASSWORD: rootpass
       MYSQL_DATABASE: ma_base
     ports:
-      - "3306:3306"   # Expose MariaDB sur localhost:3306
+      - "3306:3306"
     volumes:
-    - ./database:/docker-entrypoint-initdb.d
+      - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s 
+      timeout: 5s    
+      retries: 10   
