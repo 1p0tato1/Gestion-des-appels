@@ -95,7 +95,7 @@ def appel_api(course_id):
 
 
 # ROUTE 3 : Fin de l'appel
-@main.route('/appel/termine')
+@main.route('/appel_termine')
 def roll_call_finished():
-    all_students = students.query.all()
-    return render_template('appel_termine.html', students=all_students)
+    students_list = students.query.all()
+    return render_template('appel_termine.html', students=students_list)
