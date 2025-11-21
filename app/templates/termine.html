@@ -2,41 +2,9 @@
 
 {% block content %}
 
-<style>
-    .summary-header {
-        background: linear-gradient(to top, #1cc88a 0%, #13855c 100%); /* Dégradé vert */
-        color: white;
-        padding: 40px 20px;
-        text-align: center;
-    }
-
-    /* Tableau */
-    .custom-table th {
-        font-weight: 600;
-        text-transform: uppercase;
-        font-size: 0.85rem;
-        color: #888;
-        border-bottom: 2px solid #eee;
-        padding-bottom: 15px;
-    }
-    
-    .custom-table td {
-        vertical-align: middle;
-        padding: 15px 10px;
-        border-bottom: 1px solid #f8f9fa;
-    }
-
-    /* Badges de statut */
-    .badge-status {
-        padding: 8px 15px;
-        border-radius: 30px;
-        font-weight: 600;
-        font-size: 0.85rem;
-    }
-    .badge-present { background-color: #d4edda; color: #155724; }
-    .badge-absent { background-color: #f8d7da; color: #721c24; }
-    .badge-null { background-color: #e2e3e5; color: #383d41; }
-</style>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/termine.css') }}">
+</head>
 
 <div class="container py-5">
     <div class="row justify-content-center">
