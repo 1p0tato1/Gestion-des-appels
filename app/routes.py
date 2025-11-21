@@ -13,8 +13,6 @@ main = Blueprint('main', __name__)
 def index():
     return render_template('index.html')
 
-<<<<<<< HEAD
-=======
 @main.route('/login')
 def login():
     return render_template('login.html')
@@ -25,7 +23,6 @@ def start_appel():
     # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer ?
     # Student.query.update({Student.status: 'non_defini'})
     # db.session.commit()
->>>>>>> login-page
 
 @main.route('/appel/<int:course_id>', methods=["GET"])
 def appel(course_id):
