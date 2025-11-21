@@ -14,8 +14,13 @@ def index():
     return render_template('index.html')
 
 
-@main.route('/appel/<int:course_id>', methods=["GET", "POST"])
+@main.route('/appel/<int:course_id>', methods=["GET"])
 def appel(course_id):
+    return render_template('appel.html', course_id=course_id)
+
+
+@main.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
+def appel_api(course_id):
     if request.method == "GET":
         
     # --- 1. Requête des étudiants ayant un statut non validés
@@ -52,10 +57,7 @@ def appel(course_id):
             for student in students_list
         ]
         
-        if students_data is not None:
-            return render_template('appel.html', students=students_data, course_id=course_id)
-        else:
-            return "Il n'y a aucun étudiant pour ce cours.", 404
+        return jsonify(students_data), 200
     
     elif request.method == "POST":
         data = request.get_json() #Format : {"student_id" : id, "status" : status}
@@ -90,3 +92,8 @@ def appel(course_id):
             return jsonify({'message': f"Erreur serveur lors de la mise à jour: {str(e)}"}), 500
     
     return "Méthode non autorisée.", 405
+
+
+@main.route('/appel_termine', methods=["GET"])
+def appel_termine():
+    return render_template('appel_termine.html')

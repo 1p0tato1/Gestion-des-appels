@@ -19,6 +19,7 @@
         display: inline-block;
         margin-top: 10px;
     }
+
     .student-photo {
         width: 175px;      
         height: 175px;      
@@ -30,85 +31,58 @@
 
 <div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
     <div class="col-md-8 col-lg-6">
-        
+
         <div class="card card-main">
-            
-            <div class="card-body p-5">
 
-                <div class="d-flex justify-content-between align-items-center mb-5">
-                    
-                    {% if previous_student %}
-                        <a href="{{ url_for('main.appel', student_id=previous_student.id) }}" 
-                           class="btn btn-outline-primary nav-btn">
-                            Précédent
-                        </a>
-                    {% else %}
-                        <button class="btn btn-outline-secondary nav-btn" disabled>
-                            Précédent
-                        </button>
-                    {% endif %}
+            <div id ="cards-container" class="card-body p-5">
 
-                    {% if next_student %}
-                        <a href="{{ url_for('main.appel', student_id=next_student.id) }}" 
-                           class="btn btn-outline-primary nav-btn">
-                           Suivant
-                        </a>
-                    {% else %}
-                        <a href="{{ url_for('main.roll_call_finished') }}" 
-                           class="btn btn-outline-success nav-btn">
-                           Terminer
-                        </a>
-                    {% endif %}
-                </div>
+                <!-- Placeholder statique : JS mettra à jour ces éléments (évite de recréer des divs) -->
+                <div id="student-card" class="text-center mb-5">
+                    <div class="mb-4">
+                        <div id="student-photo" class="student-photo shadow-lg bg-secondary text-white rounded-circle" aria-hidden="true"></div>
+                    </div>
 
-               <div class="text-center mb-5">
-    
-            <div class="mb-4">
-                <img src="{{ url_for('static', filename='img/' + student.photo) }}" 
-                    alt="Photo de {{ student.first_name }}"class="student-photo shadow-lg">
-            </div>
-            <h1 class="display-4 student-name mb-3">
-                {{ student.first_name }} <span class="text-primary">{{ student.last_name }}</span>
-            </h1>
-                    
+                    <h1 class="display-4 student-name mb-3">
+                        <span id="student-first"></span> <span id="student-last" class="text-primary"></span>
+                    </h1>
+
                     <div class="status-indicator">
-                        Statut actuel : 
-                        {% if student.status == 'présent' %}
-                            <span class="text-success fw-bold">Présent</span>
-                        {% elif student.status == 'absent' %}
-                            <span class="text-danger fw-bold">Absent</span>
-                        {% else %}
-                            <span class="text-muted">Non défini</span>
-                        {% endif %}
+                        Statut actuel : <span id="student-status" class="text-muted">Non défini</span>
                     </div>
                 </div>
 
-                <form method="POST" action="">
-                    <div class="d-grid gap-3 d-sm-flex justify-content-center">
-                        
-                        <button type="submit" name="status" value="absent" class="btn btn-danger btn-action btn-lg px-5 py-3 flex-grow-1">
-                            ABSENT
-                        </button>
+                <!-- Navigation Précédent / Suivant -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button id="nav-prev" class="btn btn-outline-secondary">Précédent</button>
+                    <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
+                </div>
 
-                        <button type="submit" name="status" value="présent" class="btn btn-success btn-action btn-lg px-5 py-3 flex-grow-1">
-                            PRÉSENT
-                        </button>
+                <!-- Boutons Présent / Absent -->
+                <div class="d-grid gap-3 d-sm-flex justify-content-center">
+                    <button id="btn-absent" class="btn btn-danger btn-action btn-lg px-5 py-3 flex-grow-1">
+                        ABSENT
+                    </button>
 
-                    </div>
-                </form>
+                    <button id="btn-present" class="btn btn-success btn-action btn-lg px-5 py-3 flex-grow-1">
+                        PRÉSENT
+                    </button>
+                </div>
 
             </div>
-            
+
+            <!-- Barre de progression -->
             <div class="progress" style="height: 5px;">
-                <div class="progress-bar bg-primary" role="progressbar" style="width: {{ (student.id / 5) * 100 }}%;"></div>
+                <div id="progress-bar" class="progress-bar bg-primary" role="progressbar" style="width: 0%;"></div>
             </div>
+
         </div>
 
     </div>
 </div>
 
-{% endblock %}
+<script>
+    const courseId = {{course_id}};
+</script>
 
-{% block scripts %}
-    <script src="{{ url_for('static', filename='js/appel.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/appel.js') }}"></script>
 {% endblock %}
