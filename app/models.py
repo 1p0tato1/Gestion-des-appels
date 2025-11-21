@@ -1,5 +1,6 @@
 # app/models.py
 from . import db # Importer l'instance 'db' créée dans __init__.py
+from datetime import datetime, timedelta # <--- 1. AJOUTER CECI
 
 # Traduction de la BDD en python
 
@@ -35,6 +36,16 @@ class courses(db.Model):
     module_name = db.Column(db.String(100))
     start_time = db.Column(db.DateTime)
     end_time = db.Column(db.DateTime)
+    def is_open_for_attendance(self):
+        """
+        Renvoie True si l'heure actuelle est comprise entre :
+        [Début du cours - 30 minutes] ET [Fin du cours]
+        """
+        now = datetime.now()
+        start_window = self.start_time - timedelta(minutes=30)
+        end_window = self.end_time
+        
+        return start_window <= now <= end_window
 
 class course_groups(db.Model):
     course_id = db.Column(db.Integer, db.ForeignKey("courses.id"), primary_key=True)

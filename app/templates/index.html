@@ -2,24 +2,143 @@
 
 {% block content %}
 
-<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
-    <div class="col-md-8 col-lg-6">
-        
-        <div class="card-main text-center p-5">
-            <div class="card-body">
+<style>
+    body { background-color: #f4f6f9; }
 
-                <h1 class="display-4 fw-bold text-dark mb-3">Gestion d'Appel</h1>
-                <p class="lead text-muted mb-3">
-                    Groupe XXXX - De XXh à XXh - Salle XXX
-                </p>
+    /* --- STYLE DE L'EN-TÊTE --- */
+    .header-title {
+        font-weight: 800;
+        color: #2c3e50;
+        text-decoration: none; /* Pas de soulignement */
+        transition: color 0.2s;
+    }
+    .header-title:hover {
+        color: #4e73df; /* Devient bleu au survol */
+    }
 
-                <a href="{{ url_for('main.appel', course_id=1) }}" class="btn btn-primary btn-action btn-lg">
-                    Commencer l'appel
-                </a>
+    /* --- STYLE DES CARTES COURS --- */
+    .course-card {
+        border: none;
+        border-left: 6px solid #ddd; /* Gris par défaut */
+        background-color: white;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-radius: 10px;
+    }
 
+    /* Cours ACTIF (Vert) */
+    .course-active {
+        border-left-color: #1cc88a; 
+        background-color: #ffffff;
+        box-shadow: 0 10px 20px rgba(28, 200, 138, 0.15); /* Ombre verte */
+        transform: scale(1.02); /* Légèrement plus grand */
+    }
+
+    /* Cours FUTUR (Bleu) */
+    .course-future {
+        border-left-color: #4e73df;
+    }
+
+    /* Cours PASSÉ (Gris et transparent) */
+    .course-past {
+        border-left-color: #858796;
+        opacity: 0.6; /* Un peu effacé */
+        background-color: #f8f9fc;
+    }
+
+    .time-box {
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #2c3e50;
+    }
+</style>
+
+<div class="container py-5">
+    
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <a href="{{ url_for('main.index') }}" class="header-title d-flex align-items-center">
+            <i class="bi bi-clipboard-check-fill text-primary display-4 me-3"></i>
+            <div>
+                <h1 class="m-0 display-6">Gestion d'Appel</h1>
+                <small class="text-muted fs-6">Tableau de bord Professeur</small>
             </div>
-        </div>
+        </a>
 
+        <div class="text-end d-none d-md-block">
+            <h5 class="fw-bold text-dark mb-0">{{ now.strftime('%d %B %Y') }}</h5>
+            <small class="text-muted">Aujourd'hui</small>
+        </div>
+    </div>
+
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            
+            {% for course in courses %}
+                
+                {% set is_active = course.is_open_for_attendance() %}
+                {% set is_past = course.end_time < now %}
+                
+                <div class="card mb-4 p-3 course-card 
+                    {% if is_active %} course-active 
+                    {% elif is_past %} course-past 
+                    {% else %} course-future {% endif %}">
+                    
+                    <div class="row align-items-center">
+                        
+                        <div class="col-md-3 text-center border-end">
+                            <div class="time-box">{{ course.start_time.strftime('%H:%M') }}</div>
+                            <div class="text-muted fw-bold">{{ course.end_time.strftime('%H:%M') }}</div>
+                        </div>
+
+                        <div class="col-md-6 ps-md-4 py-2">
+                            <h4 class="mb-1 fw-bold text-dark">{{ course.module_name }}</h4>
+                            
+                            <div class="mt-2">
+                                {% if is_active %}
+                                    <span class="badge bg-success rounded-pill px-3">
+                                        <i class="bi bi-broadcast"></i> En cours / Appel ouvert
+                                    </span>
+                                {% elif is_past %}
+                                    <span class="badge bg-secondary rounded-pill px-3">Terminé</span>
+                                {% else %}
+                                    <span class="badge bg-primary rounded-pill px-3">À venir</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 text-end">
+                            
+                            {% if is_active %}
+                                <a href="{{ url_for('main.appel', course_id=course.id) }}" 
+                                   class="btn btn-success w-100 fw-bold py-2 shadow-sm">
+                                    ✅ Faire l'appel
+                                </a>
+                            
+                            {% elif is_past %}
+                                <button class="btn btn-secondary w-100" disabled>
+                                    <i class="bi bi-lock-fill"></i> Clôturé
+                                </button>
+                            
+                            {% else %}
+                                <button class="btn btn-outline-secondary w-100" disabled>
+                                    ⏳ Bientôt
+                                </button>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-light text-center shadow-sm p-5 rounded-4">
+                    <i class="bi bi-calendar-x display-1 text-muted mb-3"></i>
+                    <h3 class="fw-bold text-muted">Aucun cours prévu</h3>
+                    <p>Votre agenda est vide pour le moment.</p>
+                </div>
+            {% endfor %}
+
+        </div>
     </div>
 </div>
+
 {% endblock %}

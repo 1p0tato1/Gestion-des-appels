@@ -107,96 +107,62 @@ CREATE TABLE `attendance` (
 
 DELIMITER $$
 
-CREATE PROCEDURE GenerateFakeData()
-BEGIN
-    DECLARE i INT DEFAULT 0;
-    DECLARE last_user_id INT;
-    DECLARE last_course_id INT;
-    DECLARE random_group_id INT;
-    DECLARE random_teacher_id INT;
-    
-    -- 1. Créer les Groupes
-    INSERT INTO `groups` (`name`) VALUES ('Groupe A (Dev)'), ('Groupe B (Reseau)'), ('Groupe C (Data)');
-    
-    -- 2. Créer 10 Professeurs
-    SET i = 1;
-    WHILE i <= 10 DO
-        -- Créer User
-        INSERT INTO `users` (email, password_hash, role) 
-        VALUES (CONCAT('prof', i, '@ecole.fr'), SHA2(CONCAT('pass', i), 256), 'TEACHER');
-        SET last_user_id = LAST_INSERT_ID();
-        
-        -- Créer Teacher
-        INSERT INTO `teachers` (user_id, last_name, first_name)
-        VALUES (last_user_id, ELT(FLOOR(1 + (RAND() * 5)), 'Dupont', 'Martin', 'Durand', 'Petit', 'Moreau'), 
-                              ELT(FLOOR(1 + (RAND() * 5)), 'Jean', 'Pierre', 'Paul', 'Jacques', 'Marie'));
-        SET i = i + 1;
-    END WHILE;
+INSERT INTO `users` (`id`, `email`, `password_hash`, `role`) VALUES
+(1, 'prof@ecole.com',    'hash_secret', 'teacher'),
+(2, 'alice@ecole.com',   'hash_secret', 'student'),
+(3, 'bob@ecole.com',     'hash_secret', 'student'),
+(4, 'charlie@ecole.com', 'hash_secret', 'student'),
+(5, 'david@ecole.com',   'hash_secret', 'student'),
+(6, 'eve@ecole.com',     'hash_secret', 'student');
 
-    -- 3. Créer 50 Étudiants
-    SET i = 1;
-    WHILE i <= 50 DO
-        -- Créer User
-        INSERT INTO `users` (email, password_hash, role) 
-        VALUES (CONCAT('etu', i, '@student.fr'), SHA2(CONCAT('pass', i), 256), 'STUDENT');
-        SET last_user_id = LAST_INSERT_ID();
-        
-        -- Créer Student (Noms aléatoires basiques)
-        INSERT INTO `students` (user_id, last_name, first_name)
-        VALUES (last_user_id, 
-                ELT(FLOOR(1 + (RAND() * 8)), 'Bernard', 'Dubois', 'Thomas', 'Robert', 'Richard', 'Petit', 'Simon', 'Michel'), 
-                ELT(FLOOR(1 + (RAND() * 8)), 'Lucas', 'Léa', 'Léo', 'Chloé', 'Enzo', 'Manon', 'Louis', 'Camille'));
-        
-        -- Assigner l'étudiant à un groupe au hasard (1, 2 ou 3)
-        SET random_group_id = FLOOR(1 + (RAND() * 3));
-        INSERT INTO `student_groups` (student_id, group_id) VALUES (LAST_INSERT_ID(), random_group_id);
-        
-        SET i = i + 1;
-    END WHILE;
+-- 2.2 PROFESSEUR (Lié à User 1)
+INSERT INTO `teachers` (`id`, `user_id`, `last_name`, `first_name`) VALUES
+(1, 1, 'Dupont', 'Jean');
 
-    -- 4. Créer 100 Cours
-    SET i = 1;
-    WHILE i <= 100 DO
-        -- Choisir un prof au hasard (entre 1 et 10)
-        SET random_teacher_id = FLOOR(1 + (RAND() * 10));
-        
-        INSERT INTO `courses` (teacher_id, module_name, start_time, end_time)
-        VALUES (
-            random_teacher_id,
-            ELT(FLOOR(1 + (RAND() * 5)), 'Mathematiques', 'Java Avancé', 'Base de données', 'Anglais', 'Gestion de projet'),
-            DATE_ADD(NOW(), INTERVAL FLOOR(RAND() * 30) - 15 DAY), -- Date aléatoire +/- 15 jours
-            DATE_ADD(NOW(), INTERVAL FLOOR(RAND() * 30) - 15 DAY)
-        );
-        SET last_course_id = LAST_INSERT_ID();
-        
-        -- Assigner le cours à un groupe au hasard
-        SET random_group_id = FLOOR(1 + (RAND() * 3));
-        INSERT INTO `course_groups` (course_id, group_id) VALUES (last_course_id, random_group_id);
-        
-        SET i = i + 1;
-    END WHILE;
+-- 2.3 ÉTUDIANTS (Liés aux Users 2-6)
+INSERT INTO `students` (`id`, `user_id`, `last_name`, `first_name`) VALUES
+(1, 2, 'Martin', 'Alice'),
+(2, 3, 'Bernard', 'Bob'),
+(3, 4, 'Thomas', 'Charlie'),
+(4, 5, 'Petit', 'David'),
+(5, 6, 'Robert', 'Eve');
 
-    -- 5. Générer l'Assiduité (Attendance)
-    -- Pour chaque cours, on récupère le groupe, puis les étudiants de ce groupe, et on crée une ligne
-    INSERT INTO `attendance` (course_id, student_id, status, is_validated)
-    SELECT 
-        c.id, 
-        sg.student_id, 
-        ELT(FLOOR(1 + (RAND() * 3)), 'PRESENT', 'ABSENT', 'RETARD'), -- Status aléatoire
-        FLOOR(RAND() * 2) -- 0 ou 1
-    FROM courses c
-    JOIN course_groups cg ON c.id = cg.course_id
-    JOIN student_groups sg ON cg.group_id = sg.group_id;
+-- 2.4 GROUPE
+INSERT INTO `groups` (`id`, `name`) VALUES
+(1, 'Groupe A - Info');
 
-END$$
+-- 2.5 LIENS ÉLÈVES -> GROUPE
+INSERT INTO `student_groups` (`student_id`, `group_id`) VALUES
+(1, 1), (2, 1), (3, 1), (4, 1), (5, 1);
 
-DELIMITER ;
 
--- Exécuter la procédure
-CALL GenerateFakeData();
+-- 2.6 AGENDA DU PROF (Les 3 fameux cours pour tester les boutons)
+-- ATTENTION : Utilisation de NOW() pour que ça marche quel que soit le jour du test
 
--- Nettoyer la procédure (optionnel)
-DROP PROCEDURE GenerateFakeData;
+-- Cours 1 : Passé (Gris)
+INSERT INTO `courses` (`teacher_id`, `module_name`, `start_time`, `end_time`) 
+VALUES (1, 'Mathématiques (Terminé)', NOW() - INTERVAL 4 HOUR, NOW() - INTERVAL 2 HOUR);
+
+-- Cours 2 : Actuel (Vert - Actif maintenant)
+INSERT INTO `courses` (`teacher_id`, `module_name`, `start_time`, `end_time`) 
+VALUES (1, 'Développement Web (ACTIF)', CONCAT(CURDATE(), ' 15:00:00'), CONCAT(CURDATE(), ' 16:00:00'));
+
+-- Cours 3 : Futur (Bleu)
+INSERT INTO `courses` (`teacher_id`, `module_name`, `start_time`, `end_time`) 
+VALUES (1, 'Anglais (À venir)', NOW() + INTERVAL 5 HOUR, NOW() + INTERVAL 7 HOUR);
+
+
+-- 2.7 LIENS COURS -> GROUPE (Sinon pas d'élèves à l'appel)
+-- On suppose que les ID générés sont 1, 2 et 3
+INSERT INTO `course_groups` (`course_id`, `group_id`) VALUES 
+(1, 1),
+(2, 1),
+(3, 1);
+
+-- === PHASE 4 (OPTIONNEL) : SIMULER UN APPEL DÉJÀ FAIT ===
+-- Pour le cours passé (ID 1), on va dire que l'appel a été fait.
+-- On suppose que l'étudiant 1 était présent et le 2 absent.
+
 
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
