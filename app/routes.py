@@ -29,7 +29,7 @@ def login():
 @main.route('/appel/<int:course_id>', methods=["GET"])
 def appel(course_id):
     course = courses.query.get_or_404(course_id)
-    
+    return render_template('appel.html', course_id=course_id)
     # --- SÉCURITÉ TEMPORELLE ---
     # Si l'heure actuelle est supérieure à l'heure de fin du cours
     if datetime.now() > course.end_time:
