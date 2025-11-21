@@ -12,9 +12,11 @@ main = Blueprint('main', __name__)
 def index():
     return render_template('index.html')
 
-#
+@main.route('/login')
+def login():
+    return render_template('login.html')
+
 # ROUTE 1 : Démarrer l'appel
-#
 @main.route('/appel')
 def start_appel():
     # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer ?
