@@ -1,24 +1,48 @@
 # app/models.py
 from . import db # Importer l'instance 'db' créée dans __init__.py
 
-# Exemple de modèles
-class Student(db.Model):
- # On force le nom de la table pour qu'il corresponde à notre SQL
-    __tablename__ = 'Students'
+# Traduction de la BDD en python
 
-    # On mappe les colonnes de la BDD (gauche) vers les variables Python (droite)
-    id = db.Column("ID", db.Integer, primary_key=True) # "ID" dans SQL -> id en Python
-    
-    first_name = db.Column("prenom", db.String(100))   # "prenom" dans SQL -> first_name en Python
-    last_name = db.Column("nom", db.String(100))       # "nom" dans SQL -> last_name en Python
-    
-    status = db.Column(db.String(20), default='non_defini')
-    photo = db.Column(db.String(120), default='katenkyokotsu.jpg')
+class users(db.Model):
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    email = db.Column(db.String(100))
+    password_hash = db.Column(db.String(100))
+    role = db.Column(db.String(100))
 
-    def __repr__(self):
-        return f'<Student {self.first_name} {self.last_name}>'
+class students(db.Model):
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
 
-class Session(db.Model):
+class groups(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    course_name = db.Column(db.String(140))
-    # ... autres infos
+    name = db.Column(db.String(100))
+
+class student_groups(db.Model):
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id"), primary_key=True, nullable=False)
+    group_id = db.Column(db.Integer, db.ForeignKey("groups.id"), primary_key=True)
+
+class teachers(db.Model):
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
+
+class courses(db.Model):
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    teacher_id = db.Column(db.Integer, db.ForeignKey("teachers.id"))
+    module_name = db.Column(db.String(100))
+    start_time = db.Column(db.DateTime)
+    end_time = db.Column(db.DateTime)
+
+class course_groups(db.Model):
+    course_id = db.Column(db.Integer, db.ForeignKey("courses.id"), primary_key=True)
+    group_id = db.Column(db.Integer, db.ForeignKey("groups.id"), primary_key=True)
+
+class attendance(db.Model):
+    id = db.Column(db.Integer, db.ForeignKey("courses.id"), primary_key=True, autoincrement=True)
+    course_id = db.Column(db.Integer, db.ForeignKey("courses.id"), nullable=False)
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
+    status = db.Column(db.String(100))
+    is_validated = db.Column(db.Boolean, nullable=False)

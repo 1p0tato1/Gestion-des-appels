@@ -1,8 +1,9 @@
 # app/routes.py
-from flask import render_template, request, jsonify, url_for, redirect
+from flask import render_template, request, jsonify
 from flask import Blueprint
+from sqlalchemy import select, join, distinct, update, insert
 from . import db
-from .models import Student
+from .models import *
 
 
 # ROUTES POUR L'APPEL DES ÉTUDIANTS
@@ -12,60 +13,87 @@ main = Blueprint('main', __name__)
 def index():
     return render_template('index.html')
 
-#
-# ROUTE 1 : Démarrer l'appel
-#
-@main.route('/appel')
-def start_appel():
-    # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer ?
-    # Student.query.update({Student.status: 'non_defini'})
-    # db.session.commit()
 
-    # Trouver le premier étudiant par son ID
-    first_student = Student.query.order_by(Student.id.asc()).first()
+@main.route('/appel/<int:course_id>', methods=["GET"])
+def appel(course_id):
+    return render_template('appel.html', course_id=course_id)
+
+
+@main.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
+def appel_api(course_id):
+    if request.method == "GET":
+        
+    # --- 1. Requête des étudiants ayant un statut non validés
+
+        statuses = {
+            att.student_id: att.status 
+            for att in db.session.execute(
+                select(attendance)
+                .where(attendance.course_id == course_id, attendance.is_validated == False)
+            ).scalars().all()
+            }
+
+    # --- 2. Requête des étudiants du cours ---
     
-    if first_student:
-        # Rediriger vers la page d'appel du premier étudiant
-        return redirect(url_for('main.appel', student_id=first_student.id))
+        stmt = select(students).select_from(
+            join(students, student_groups, students.id == student_groups.student_id)
+            .join(groups, student_groups.group_id == groups.id)
+            .join(course_groups, groups.id == course_groups.group_id)
+        ).where(
+            course_groups.course_id == course_id
+        ).distinct(students.id).order_by(students.last_name)
     
-    return "Il n'y a aucun étudiant dans la base de données.", 404
+        students_list = db.session.execute(stmt).scalars().all()
 
-
-# ROUTE 2 : La page d'appel (GET et POST)
-@main.route('/appel/<int:student_id>', methods=['GET', 'POST'])
-def appel(student_id):
-    # 1. Trouver l'étudiant actuel, ou afficher une erreur 404
-    student = Student.query.get_or_404(student_id)
-
-    # 2. Si le formulaire est soumis (clic sur un bouton)
-    if request.method == 'POST':
-        # Récupérer la valeur du bouton cliqué ('présent' ou 'absent')
-        status_clique = request.form.get('status')
+    # --- 3. Création du résultat final ---
+    
+        students_data = [
+            {
+                'id': student.id,
+                'lastName': student.last_name,
+                'firstName': student.first_name,
+                'currentStatus': statuses.get(student.id, None) # Le statut par défaut est None
+            }
+            for student in students_list
+        ]
         
-        # Mettre à jour l'étudiant dans la base de données
-        student.status = status_clique
-        db.session.commit()
+        return jsonify(students_data), 200
+    
+    elif request.method == "POST":
+        data = request.get_json() #Format : {"student_id" : id, "status" : status}
+        if not data or 'student_id' not in data or 'status' not in data:
+            return jsonify({'message': 'Données (student_id ou status) manquantes dans la requête POST.'}), 400
         
-        # 3. Trouver l'étudiant SUIVANT
-        # On cherche un étudiant avec un ID plus grand que l'actuel
-        next_student = Student.query.filter(Student.id > student_id).order_by(Student.id.asc()).first()
+        try:
+            update_stmt = (
+                update(attendance)
+                .where(
+                    attendance.student_id == data["student_id"],
+                    attendance.course_id == course_id,
+                    attendance.is_validated == False
+                )
+                .values(status=data["status"])
+            )
+            result = db.session.execute(update_stmt)
+            
+            if result.rowcount == 0:    # Si la ligne n'existe pas on la créée dans la BDD.
+                insert_stmt = insert(attendance).values(
+                    student_id=data["student_id"],
+                    course_id=course_id,
+                    status=data["status"],
+                    is_validated=False
+                )
+                db.session.execute(insert_stmt)
+            db.session.commit()
+            return 200
         
-        if next_student:
-            # S'il y a un étudiant suivant, rediriger vers sa page
-            return redirect(url_for('main.appel', student_id=next_student.id))
-        else:
-            # S'il n'y a pas de suivant, l'appel est terminé
-            return redirect(url_for('main.roll_call_finished'))
-        
-    previous_student = Student.query.filter(Student.id < student_id).order_by(Student.id.desc()).first()
-    next_student = Student.query.filter(Student.id > student_id).order_by(Student.id.asc()).first()
-    # 4. Si c'est une requête GET (simple affichage de la page)
-    # On affiche simplement le template avec l'étudiant actuel
-    return render_template('appel.html', student=student,previous_student=previous_student,next_student=next_student)
+        except Exception as e:
+            db.session.rollback()
+            return jsonify({'message': f"Erreur serveur lors de la mise à jour: {str(e)}"}), 500
+    
+    return "Méthode non autorisée.", 405
 
 
-# ROUTE 3 : Fin de l'appel
-@main.route('/appel/termine')
-def roll_call_finished():
-    all_students = Student.query.all()
-    return render_template('termine.html', students=all_students)
+@main.route('/appel_termine', methods=["GET"])
+def appel_termine():
+    return render_template('appel_termine.html')
