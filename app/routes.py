@@ -17,13 +17,6 @@ def index():
 def login():
     return render_template('login.html')
 
-# ROUTE 1 : Démarrer l'appel
-@main.route('/appel')
-def start_appel():
-    # Optionnel : Remettre tout le monde à 'non_defini' avant de commencer ?
-    # Student.query.update({Student.status: 'non_defini'})
-    # db.session.commit()
-
 @main.route('/appel/<int:course_id>', methods=["GET"])
 def appel(course_id):
     return render_template('appel.html', course_id=course_id)
