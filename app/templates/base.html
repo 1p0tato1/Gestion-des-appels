@@ -1,26 +1,26 @@
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Gestion Appel{% endblock %}</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestion Appel{% endblock %}</title>
 
-        <!-- Bootstrap -->
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-    </head>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
 
-    <body>
+<body>
 
-    <nav class="navbar navbar-expand-lg navbar-green">
-        <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="/">Gestion Appel</a>
-        </div>
-    </nav>
-
-    <div class="container mt-4">
-        {% block content %}{% endblock %}
+<nav class="navbar navbar-expand-lg navbar-green">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/">Gestion Appel</a>
     </div>
+</nav>
 
-    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
-    </body>
-    </html>
+<div class="container mt-4">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>
