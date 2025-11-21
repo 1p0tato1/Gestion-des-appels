@@ -61,6 +61,7 @@ def appel_api(course_id):
     
     elif request.method == "POST":
         data = request.get_json() #Format : {"student_id" : id, "status" : status}
+        print(f"DEBUG POST: data={data}, course_id={course_id}")  # DEBUG
         if not data or 'student_id' not in data or 'status' not in data:
             return jsonify({'message': 'Données (student_id ou status) manquantes dans la requête POST.'}), 400
         
@@ -75,6 +76,7 @@ def appel_api(course_id):
                 .values(status=data["status"])
             )
             result = db.session.execute(update_stmt)
+            print(f"DEBUG UPDATE: rowcount={result.rowcount}")  # DEBUG
             
             if result.rowcount == 0:    # Si la ligne n'existe pas on la créée dans la BDD.
                 insert_stmt = insert(attendance).values(
@@ -84,18 +86,48 @@ def appel_api(course_id):
                     is_validated=False
                 )
                 db.session.execute(insert_stmt)
+                print(f"DEBUG INSERT: new record created")  # DEBUG
             db.session.commit()
             return 200
         
         except Exception as e:
             db.session.rollback()
+            print(f"DEBUG ERROR: {str(e)}")  # DEBUG
             return jsonify({'message': f"Erreur serveur lors de la mise à jour: {str(e)}"}), 500
     
     return "Méthode non autorisée.", 405
 
 
 # ROUTE 3 : Fin de l'appel
-@main.route('/appel_termine')
-def roll_call_finished():
-    students_list = students.query.all()
+@main.route('/appel_termine/<int:course_id>')
+def roll_call_finished(course_id):
+    # Récupérer les statuts depuis la table attendance
+    statuses = {}
+    for att in db.session.execute(
+        select(attendance).where(attendance.course_id == course_id)
+    ).scalars().all():
+        statuses[att.student_id] = att.status
+    
+    # Récupérer les étudiants du cours (jointure avec groups)
+    stmt = select(students).select_from(
+        join(students, student_groups, students.id == student_groups.student_id)
+        .join(groups, student_groups.group_id == groups.id)
+        .join(course_groups, groups.id == course_groups.group_id)
+    ).where(
+        course_groups.course_id == course_id
+    ).distinct(students.id).order_by(students.last_name)
+    
+    students_list_obj = db.session.execute(stmt).scalars().all()
+    
+    # Transformer en dictionnaire avec statut
+    students_list = []
+    for student in students_list_obj:
+        status = statuses.get(student.id, 'non-defini')  # Chercher dans le dictionnaire
+        students_list.append({
+            'id': student.id,
+            'first_name': student.first_name,
+            'last_name': student.last_name,
+            'status': status
+        })
+    
     return render_template('appel_termine.html', students=students_list)

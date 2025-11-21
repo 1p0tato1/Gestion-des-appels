@@ -124,17 +124,23 @@ function prevStudent() {
 function markCurrent(status) {
     if (!students || students.length === 0) return;
     students[currentIndex].currentStatus = status;
-    // Optionally send status to server here (unimplemented):
-    // fetch(`/api/appel/${courseId}/student/${students[currentIndex].id}`, { method: 'POST', body: JSON.stringify({ status }) })
-
-    // Move to next student or finish
-    if (currentIndex < students.length - 1) {
-        currentIndex += 1;
-        updateProgress();
-        renderCurrent();
-    } else {
-        showFinishedState();
-    }
+    
+    // Envoyer le statut au serveur
+    const studentId = students[currentIndex].id;
+    fetch(`/api/appel/${courseId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({student_id: studentId, status: status})
+    }).then(() => {
+        // Passer au prochain étudiant
+        if (currentIndex < students.length - 1) {
+            currentIndex += 1;
+            updateProgress();
+            renderCurrent();
+        } else {
+            showFinishedState();
+        }
+    }).catch(err => console.error('Erreur POST:', err));
 }
 
 function updateProgress() {
