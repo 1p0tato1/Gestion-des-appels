@@ -94,6 +94,8 @@ def appel_api(course_id):
     return "Méthode non autorisée.", 405
 
 
-@main.route('/appel_termine', methods=["GET"])
-def appel_termine():
-    return render_template('appel_termine.html')
+# ROUTE 3 : Fin de l'appel
+@main.route('/appel/termine')
+def roll_call_finished():
+    all_students = students.query.all()
+    return render_template('appel_termine.html', students=all_students)
