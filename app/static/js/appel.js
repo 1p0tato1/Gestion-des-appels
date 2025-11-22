@@ -6,7 +6,7 @@ const btnPresent = document.getElementById('btn-present');
 const btnAbsent = document.getElementById('btn-absent');
 const navPrev = document.getElementById('nav-prev');
 const navNext = document.getElementById('nav-next');
-const studentPhoto = document.getElementById('student-photo');
+const studentPhoto = document.getElementById('student-img');
 const studentFirst = document.getElementById('student-first');
 const studentLast = document.getElementById('student-last');
 const studentStatus = document.getElementById('student-status');
@@ -59,7 +59,7 @@ function renderCurrent() {
     
     if (studentPhoto) studentPhoto.innerHTML = '';
     const photo = document.createElement('img');
-    photo.className = 'student-img shadow-lg'; // à changer
+    photo.className = 'student-photo shadow-lg'; // à changer
     photo.src = student.photoUrl || '/static/img/default.png';
     photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
     if (studentPhoto) studentPhoto.appendChild(photo);

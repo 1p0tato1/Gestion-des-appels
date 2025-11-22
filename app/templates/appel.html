@@ -2,12 +2,10 @@
 
 {% block content %}
 
-<head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/appel.css') }}">
-</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/appel.css') }}">
 
 <div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
-    <div class="col-md-8 col-lg-6">
+    <div class="w-100" style="max-width: 500px;">
 
         <div class="card card-main">
 
@@ -19,9 +17,9 @@
                     <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
                 </div>
 
-                <!-- Placeholder statique : JS mettra à jour ces éléments (évite de recréer des divs) -->
+                <!-- Placeholder -->
                 <div id="student-card" class="text-center mb-5">
-                    <div id="student-photo" class="mb-4"></div> 
+                    <div id="student-img" class="mb-4"></div> 
 
                     <h1 class="display-4 student-name mb-3">
                         <span id="student-first"></span> <span id="student-last" class="text-primary"></span>

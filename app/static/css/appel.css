@@ -15,8 +15,8 @@
     margin-top: 10px;
 }
 .student-photo {
-    width: 175px;      
-    height: 175px;      
+    max-width: 100%;
+    height: auto;     
     object-fit: cover;   
     border: 5px solid white; 
 }
