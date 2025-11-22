@@ -1,21 +1,7 @@
 // static/js/recap.js
+import { fetchStudents } from "./fetch_students.js";
 
 const studentsContainer = document.getElementById("students-container");
-
-async function fetchStudents() {
-    try {
-       const res = await fetch(`/api/appel/${courseId}`);
-       if (!res.ok) throw new Error(`Erreur HTTP ${res.status}`);
-       const data = await res.json();
-       console.log('Données reçues de l\'API :', data);
-       return Array.isArray(data) ? data : [];
-
-    } catch (err) {
-        console.error('fetchStudents error', err);
-        if (studentsContainer) studentsContainer.innerHTML = `<div class="text-center text-danger">Impossible de charger les étudiants (${err.message})</div>`;
-        return [];
-    }
-}
 
 function createCard(student) {
     const col = document.createElement("div");
@@ -28,11 +14,11 @@ function createCard(student) {
     const photoContainer = document.createElement("div");
     photoContainer.classList.add("student-photo-container");
 
-    student.photo = student.photo || 'default.jpg'; // à changer
+    student.photo = student.photo || 'default.png'; // à changer
     if (student.photo) {
         const img = document.createElement("img");  
         img.src = `/static/img/${student.photo}`;
-        img.alt = `Photo de ${student.first_name} ${student.last_name}`;
+        img.alt = `Photo de ${student.firstName} ${student.lastName}`;
         img.classList.add("student-photo");
         photoContainer.appendChild(img);
     } else {
@@ -73,8 +59,9 @@ function createCard(student) {
     }
 
     // --- Assemble ---
-    nameDiv.appendChild(first_name)
-    nameDiv.appendChild(last_name)
+    nameDiv.appendChild(first_name);
+    nameDiv.appendChild(document.createElement("br"));
+    nameDiv.appendChild(last_name);
     info.appendChild(nameDiv);
     info.appendChild(statusDiv);
 

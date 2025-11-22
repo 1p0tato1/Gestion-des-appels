@@ -60,7 +60,7 @@ function renderCurrent() {
     if (studentPhoto) studentPhoto.innerHTML = '';
     const photo = document.createElement('img');
     photo.className = 'student-img shadow-lg'; // à changer
-    photo.src = student.photoUrl || '/static/img/ichigo.jpg';
+    photo.src = student.photoUrl || '/static/img/default.png';
     photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
     if (studentPhoto) studentPhoto.appendChild(photo);
 
