@@ -44,32 +44,38 @@ function createCard(student) {
     last_name.textContent = student.lastName || '';
 
     // --- Status ---
-    const statusDiv = document.createElement("div");
-    statusDiv.classList.add("student-status");
-
-    if (student.currentStatus === "present") {
-        statusDiv.classList.add("status-present");
-        statusDiv.textContent = "Présent";
-    } else if (student.currentStatus === "absent") {
-        statusDiv.classList.add("status-absent");
-        statusDiv.textContent = "Absent";
-    } else {
-        statusDiv.classList.add("status-non-defini");
-        statusDiv.textContent = "Non défini";
-    }
+    const statusBtn = document.createElement("button");
+    statusBtn.classList.add("btn", "btn-sm", "mt-2");
+    updateStatusButton(student, statusBtn);
+    statusBtn.onclick = async () => changeStatus(student, statusBtn);
 
     // --- Assemble ---
     nameDiv.appendChild(first_name);
     nameDiv.appendChild(document.createElement("br"));
     nameDiv.appendChild(last_name);
     info.appendChild(nameDiv);
-    info.appendChild(statusDiv);
+    info.appendChild(statusBtn);
 
     card.appendChild(photoContainer);
     card.appendChild(info);
     col.appendChild(card);
 
     return col;
+}
+
+function updateStatusButton(student, btn) {
+    const status = student.currentStatus;
+    btn.textContent = 
+        status === "present" ? "Présent" :
+        status === "absent" ? "Absent" :
+        "Non défini";
+
+    // reset classes
+    btn.classList.remove("btn-success", "btn-danger", "btn-secondary");
+
+    if (status === "present") btn.classList.add("btn-success");
+    else if (status === "absent") btn.classList.add("btn-danger");
+    else btn.classList.add("btn-secondary");
 }
 
 async function renderStudents() {
@@ -89,6 +95,15 @@ async function renderStudents() {
         }
 }
 
+async function changeStatus(student, btn) {
+    student.currentStatus = student.currentStatus === "present" ? "absent" : "present";
+    updateStatusButton(student, btn);
+    await fetch(`/api/appel/${courseId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({student_id: student.id, status: student.currentStatus})
+    })
+}
 document.addEventListener("DOMContentLoaded", () => {
     renderStudents();
 });
