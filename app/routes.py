@@ -131,35 +131,6 @@ def appel_api(course_id):
 
 
 # ROUTE 3 : Fin de l'appel
-@main.route('/appel_termine/<int:course_id>')
-def roll_call_finished(course_id):
-    # Récupérer les statuts depuis la table attendance
-    statuses = {}
-    for att in db.session.execute(
-        select(attendance).where(attendance.course_id == course_id)
-    ).scalars().all():
-        statuses[att.student_id] = att.status
-    
-    # Récupérer les étudiants du cours (jointure avec groups)
-    stmt = select(students).select_from(
-        join(students, student_groups, students.id == student_groups.student_id)
-        .join(groups, student_groups.group_id == groups.id)
-        .join(course_groups, groups.id == course_groups.group_id)
-    ).where(
-        course_groups.course_id == course_id
-    ).distinct(students.id).order_by(students.last_name)
-    
-    students_list_obj = db.session.execute(stmt).scalars().all()
-    
-    # Transformer en dictionnaire avec statut
-    students_list = []
-    for student in students_list_obj:
-        status = statuses.get(student.id, 'non-defini')  # Chercher dans le dictionnaire
-        students_list.append({
-            'id': student.id,
-            'first_name': student.first_name,
-            'last_name': student.last_name,
-            'status': status
-        })
-    
-    return render_template('appel_termine.html', students=students_list)
+@main.route('/appel/<int:course_id>/recap', methods=["GET"])
+def recap(course_id):
+    return render_template('recap.html', course_id=course_id)

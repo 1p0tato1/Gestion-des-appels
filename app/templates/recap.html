@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/trombinoscope.css') }}">
+
+<!-- Titre et description -->
+<div class="container mt-4">
+    <h2 class="mb-4">Récapitulatif de l'appel</h2>
+
+    <!-- Trombinoscope -->
+    <div class="trombinoscope-container">
+        <div id="students-container" class="row g-0"></div>
+    </div>
+
+    <!-- Bouton de validation -->
+    <div class="validation-container">
+        <button class="btn-validate" type="button">Valider l'appel</button>
+    </div>
+</div>
+<script>
+    const courseId = {{course_id}};
+</script>
+
+<script type="module" src="{{ url_for('static', filename='js/recap.js') }}"></script>
+{% endblock %}

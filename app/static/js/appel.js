@@ -48,14 +48,7 @@ function showEmptyState() { // Si aucun étudiant
 
 function showFinishedState() {
     // redirect vers la page d'appel terminé avec le course_id
-    window.location.href = `/appel_termine/${courseId}`;
-}
-
-function hideActionButtons() {
-    if (btnAbsent) btnAbsent.style.display = 'none';
-    if (btnPresent) btnPresent.style.display = 'none';
-    if (navPrev) navPrev.style.display = 'none';
-    if (navNext) navNext.style.display = 'none';
+    window.location.href = `/appel/${courseId}/recap`;
 }
 
 function renderCurrent() {
