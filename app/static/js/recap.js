@@ -5,7 +5,7 @@ const studentsContainer = document.getElementById("students-container");
 
 function createCard(student) {
     const col = document.createElement("div");
-    col.classList.add("col-12", "col-sm-6", "col-md-4", "col-lg-2");
+    col.classList.add("col-4", "col-md-3", "col-lg-2", "student-box");
 
     const card = document.createElement("div");
     card.classList.add("student-card");
