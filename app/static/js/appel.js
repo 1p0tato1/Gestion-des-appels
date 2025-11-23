@@ -2,7 +2,7 @@
 
 import { fetchStudents } from "./fetch_students.js";
 
-const studentContainer = document.getElementById('student-container');
+const studentContainer = document.getElementById('card-container');
 const progressBar = document.getElementById('progress-bar');
 const btnPresent = document.getElementById('btn-present');
 const btnAbsent = document.getElementById('btn-absent');
@@ -34,24 +34,24 @@ function redirectToRecap() {
     window.location.href = `/appel/${courseId}/recap`;
 }
 
-function renderCurrent() {
-    updateNavButtons();
-    updateProgress();
+function showPhoto(card, photo) {
+    studentPhoto.appendChild(photo);
+    card.classList.remove("invisible");
+    card.classList.add("visible");
+}
 
+function renderCurrent() {
     const card = document.getElementById("card-container");
     card.classList.remove("visible");
     card.classList.add("invisible");
+    
+    updateNavButtons();
+    updateProgress();
 
     if (!students || students.length === 0) return;
     const student = students[currentIndex] || {};
     const status = student.currentStatus || null;
     
-    studentPhoto.innerHTML = '';
-    const photo = document.createElement('img');
-    photo.className = 'student-photo shadow-lg';
-    photo.src = student.photoUrl || '/static/img/default.png';
-    photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
-    photo.onload = () => {studentPhoto.appendChild(photo);};
 
     // Affiche nom prénom
     studentFirst.textContent = student.firstName || '';
@@ -75,8 +75,17 @@ function renderCurrent() {
         studentStatus.classList.add('text-muted');
     }
 
-    card.classList.remove("invisible");
-    card.classList.add("visible");
+    // Affiche la photo
+    studentPhoto.innerHTML = '';
+    const photo = document.createElement('img');
+    photo.className = 'student-photo shadow-lg';
+    photo.src = student.photoUrl || '/static/img/default.png';
+    photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
+    if (photo.complete) {
+        showPhoto(card, photo);
+    } else {
+        photo.onload = () => showPhoto(card, photo);
+    };
 }
 
 function nextStudent() {
