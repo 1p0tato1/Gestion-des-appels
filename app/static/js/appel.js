@@ -50,12 +50,12 @@ function renderCurrent() {
 
     if (!students || students.length === 0) return;
     const student = students[currentIndex] || {};
-    const status = student.currentStatus || null;
+    const status = student.current_status || null;
     
 
     // Affiche nom prénom
-    studentFirst.textContent = student.firstName || '';
-    studentLast.textContent = student.lastName || '';
+    studentFirst.textContent = student.first_name || '';
+    studentLast.textContent = student.last_name || '';
 
     // Affiche le statut
     let display = 'Inconnu';
@@ -79,8 +79,8 @@ function renderCurrent() {
     studentPhoto.innerHTML = '';
     const photo = document.createElement('img');
     photo.className = 'student-photo shadow-lg';
-    photo.src = student.photoUrl || '/static/img/default.png';
-    photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
+    photo.src = student.photo_url || '/static/img/default.png';
+    photo.alt = `${student.first_name || ''} ${student.last_name || ''}`.trim();
     if (photo.complete) {
         showPhoto(card, photo);
     } else {

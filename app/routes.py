@@ -2,6 +2,7 @@
 from flask import render_template, request, jsonify, redirect, url_for
 from flask import Blueprint
 from sqlalchemy import select, join, distinct, update, insert
+import os
 from datetime import datetime
 from . import db
 from .models import *
@@ -82,9 +83,10 @@ def appel_api(course_id):
         students_data = [
             {
                 'id': student.id,
-                'lastName': student.last_name,
-                'firstName': student.first_name,
-                'currentStatus': statuses.get(student.id, None) # Le statut par défaut est None
+                'last_name': student.last_name,
+                'first_name': student.first_name,
+                'current_status': statuses.get(student.id, None),
+                'photo_url' : f"/static/img/{student.user_id}.png" if os.path.exists(f"app/static/img/{student.user_id}.png") else "/static/img/default.png"
             }
             for student in students_list
         ]
@@ -120,14 +122,14 @@ def appel_api(course_id):
                 db.session.execute(insert_stmt)
                 print(f"DEBUG INSERT: new record created")  # DEBUG
             db.session.commit()
-            return 200
+            return jsonify({'message': "Status changed."}), 200
         
         except Exception as e:
             db.session.rollback()
             print(f"DEBUG ERROR: {str(e)}")  # DEBUG
             return jsonify({'message': f"Erreur serveur lors de la mise à jour: {str(e)}"}), 500
     
-    return "Méthode non autorisée.", 405
+    return jsonify({'message': 'Méthode non autorisée'}), 405
 
 
 # ROUTE 3 : Fin de l'appel
