@@ -45,7 +45,7 @@ function createCard(student) {
 
     // --- Status ---
     const statusBtn = document.createElement("button");
-    statusBtn.classList.add("btn", "btn-sm", "mt-2");
+    statusBtn.classList.add("btn", "btn-sm", "mt-1", "mt-md-2");
     updateStatusButton(student, statusBtn);
     statusBtn.onclick = async () => changeStatus(student, statusBtn);
 
@@ -68,7 +68,7 @@ function updateStatusButton(student, btn) {
     btn.textContent = 
         status === "present" ? "Présent" :
         status === "absent" ? "Absent" :
-        "Non défini";
+        "Inconnu";
 
     // reset classes
     btn.classList.remove("btn-success", "btn-danger", "btn-secondary");

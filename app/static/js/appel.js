@@ -58,7 +58,7 @@ function renderCurrent() {
     studentLast.textContent = student.lastName || '';
 
     // Affiche le statut
-    let display = 'Non défini';
+    let display = 'Inconnu';
     if (status === 'present') display = 'Présent';
     else if (status === 'absent') display = 'Absent';
     else if (status === 'late') display = 'En retard';  // potentiellement à changer 
