@@ -1,48 +1,57 @@
+:root {
+    --brand-start: #13855c;
+    --brand-end: #1cc88a;
+    --page-bg: snow;
+    --card-bg: #ffffff;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    --btn-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    --btn-shadow-hover: 0 7px 14px rgba(0,0,0,0.15);
+}
+
 .navbar-green {
-    background: linear-gradient(135deg, #13855c 0%, #1cc88a 100%);
+    background: linear-gradient(135deg, var(--brand-start) 0%, var(--brand-end) 100%);
     color: white !important;
 }
 .navbar-green .navbar-brand {
     color: white !important;
 }
 
-    
 body {
-    background-color: snow;
+    background-color: var(--page-bg);
     font-family: 'Arial', sans-serif;
 }
 
 .card-main {
     border: none;
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    background-color: white;
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-bg);
     transition: transform 0.3s ease;
     overflow: hidden;
 }
 
-/* Boutons type présent/absent */
+/* Boutons type présent/absent (réutilisable) */
 .btn-action {
-        border-radius: 50px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        transition: all 0.2s ease-in-out; 
-        box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-    }
+    touch-action: manipulation;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--btn-shadow);
+}
 
-/* Effet au survol de ces boutons */
 .btn-action:hover {
-        transform: translateY(-3px); 
-        box-shadow: 0 7px 14px rgba(0,0,0,0.15); 
-    }
-    
+    transform: translateY(-3px);
+    box-shadow: var(--btn-shadow-hover);
+}
+
 .btn-action:active {
-    transform: translateY(1px); 
+    transform: translateY(1px);
 }
 
 /* Boutons de navigation (précédent/suivant) */
 .nav-btn {
-        border-radius: 10px;
-        font-size: 0.9rem;
-    }
+    border-radius: 10px;
+    font-size: 0.9rem;
+}

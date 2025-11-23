@@ -1,6 +1,8 @@
 // static/js/appel.js
 
-const cardsContainer = document.getElementById('cards-container');
+import { fetchStudents } from "./fetch_students.js";
+
+const studentContainer = document.getElementById('student-container');
 const progressBar = document.getElementById('progress-bar');
 const btnPresent = document.getElementById('btn-present');
 const btnAbsent = document.getElementById('btn-absent');
@@ -14,28 +16,9 @@ const studentStatus = document.getElementById('student-status');
 let students = [];
 let currentIndex = 0;
 
-async function fetchStudents() {
-    try {
-       const res = await fetch(`/api/appel/${courseId}`);
-       if (!res.ok) throw new Error(`Erreur HTTP ${res.status}`);
-       const data = await res.json();
-       students = Array.isArray(data) ? data : [];
-       console.log('Données reçues de l\'API :', data);
-       if (students.length === 0) {
-        showEmptyState();   // Si aucun étudiant on affiche un message
-       } else {
-        renderCurrent();
-        updateProgress();
-       }
-    } catch (err) {
-        console.error('fetchStudents error', err);
-        if (cardsContainer) cardsContainer.innerHTML = `<div class="text-center text-danger">Impossible de charger les étudiants (${err.message})</div>`;
-    }
-}
-
 function showEmptyState() { // Si aucun étudiant
-        if (!cardsContainer) return;
-        cardsContainer.innerHTML = `
+        if (!studentContainer) return;
+        studentContainer.innerHTML = `
             <div class="student-card text-center p-4">
                 <h3>Aucun étudiant trouvé pour ce cours.</h3>
                 <p class="text-muted">Vérifie la base de données ou la configuration.</p>
@@ -46,35 +29,40 @@ function showEmptyState() { // Si aucun étudiant
         if (btnPresent) btnPresent.style.display = 'none';
 }
 
-function showFinishedState() {
+function redirectToRecap() {
     // redirect vers la page d'appel terminé avec le course_id
     window.location.href = `/appel/${courseId}/recap`;
 }
 
 function renderCurrent() {
-    updateNavButtons()
+    updateNavButtons();
+    updateProgress();
+
+    const card = document.getElementById("card-container");
+    card.classList.remove("visible");
+    card.classList.add("invisible");
+
     if (!students || students.length === 0) return;
     const student = students[currentIndex] || {};
     const status = student.currentStatus || null;
     
-    if (studentPhoto) studentPhoto.innerHTML = '';
+    studentPhoto.innerHTML = '';
     const photo = document.createElement('img');
-    photo.className = 'student-photo shadow-lg'; // à changer
+    photo.className = 'student-photo shadow-lg';
     photo.src = student.photoUrl || '/static/img/default.png';
     photo.alt = `${student.firstName || ''} ${student.lastName || ''}`.trim();
-    if (studentPhoto) studentPhoto.appendChild(photo);
+    photo.onload = () => {studentPhoto.appendChild(photo);};
 
     // Affiche nom prénom
-    if (studentFirst) studentFirst.textContent = student.firstName || '';
-    if (studentLast) studentLast.textContent = student.lastName || '';
+    studentFirst.textContent = student.firstName || '';
+    studentLast.textContent = student.lastName || '';
 
     // Affiche le statut
     let display = 'Non défini';
     if (status === 'present') display = 'Présent';
     else if (status === 'absent') display = 'Absent';
-    else if (status === 'late') display = 'En retard';
-
-    if (studentStatus) studentStatus.textContent = display;
+    else if (status === 'late') display = 'En retard';  // potentiellement à changer 
+    studentStatus.textContent = display;
 
     if (studentStatus) studentStatus.classList.remove('text-muted', 'text-success', 'text-danger', 'text-warning');
     if (status === 'present') {
@@ -86,35 +74,27 @@ function renderCurrent() {
     } else {
         studentStatus.classList.add('text-muted');
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    fetchStudents();
-    // Wire up UI event handlers
-    if (navNext) navNext.addEventListener('click', () => { nextStudent(); });
-    if (navPrev) navPrev.addEventListener('click', () => { prevStudent(); });
-    if (btnPresent) btnPresent.addEventListener('click', () => { markCurrent('present'); });
-    if (btnAbsent) btnAbsent.addEventListener('click', () => { markCurrent('absent'); });
-});
+    card.classList.remove("invisible");
+    card.classList.add("visible");
+}
 
 function nextStudent() {
     if (!students || students.length === 0) return;
     if (currentIndex===students.length-1) {
-        showFinishedState();
+        redirectToRecap();
     }
     currentIndex = Math.min(currentIndex + 1, students.length - 1);
-    updateProgress();
     renderCurrent();
 }
 
 function prevStudent() {
     if (!students || students.length === 0) return;
     currentIndex = Math.max(currentIndex - 1, 0);
-    updateProgress();
     renderCurrent();
 }
 
-function markCurrent(status) {
+async function markCurrent(status) {
     if (!students || students.length === 0) return;
     students[currentIndex].currentStatus = status;
     
@@ -125,14 +105,7 @@ function markCurrent(status) {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({student_id: studentId, status: status})
     }).then(() => {
-        // Passer au prochain étudiant
-        if (currentIndex < students.length - 1) {
-            currentIndex += 1;
-            updateProgress();
-            renderCurrent();
-        } else {
-            showFinishedState();
-        }
+        nextStudent();
     }).catch(err => console.error('Erreur POST:', err));
 }
 
@@ -155,3 +128,23 @@ function updateNavButtons() {
         navPrev.disabled = false;
     }
 }
+
+document.addEventListener('DOMContentLoaded', async () => {
+    students = await fetchStudents();
+    if (students.length === 0) {
+        showEmptyState();
+    } 
+    updateNavButtons();
+    updateProgress();
+    renderCurrent();
+    // Wire up UI event handlers
+    if (navNext) navNext.addEventListener('click', () => { nextStudent();});
+    if (navPrev) navPrev.addEventListener('click', () => { prevStudent();});
+    if (btnPresent) btnPresent.addEventListener('click', async () => {
+        await markCurrent('present');  
+    });
+
+    if (btnAbsent) btnAbsent.addEventListener('click', async () => {
+        await markCurrent('absent');
+    });
+});
