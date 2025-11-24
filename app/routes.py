@@ -134,3 +134,49 @@ def appel_api(course_id):
 @main.route('/appel/<int:course_id>/recap', methods=["GET"])
 def recap(course_id):
     return render_template('recap.html', course_id=course_id)
+
+# Interface administrateur pour visualiser les absences
+@main.route('/admin/absences')
+def admin_absences():
+    # Récupération des données de présence avec les informations liées 
+    # aux étudiants, cours et intervenants
+    results = db.session.query(attendance, students, courses, teachers)\
+        .join(students, attendance.student_id == students.id)\
+        .join(courses, attendance.course_id == courses.id)\
+        .join(teachers, courses.teacher_id == teachers.id)\
+        .all()
+
+    absences = []
+    for att, stu, crs, tch in results:
+        absences.append({
+            'date': crs.start_time.strftime('%Y-%m-%d'),
+            'time': f"{crs.start_time.strftime('%H:%M')} - {crs.end_time.strftime('%H:%M')}",
+            'course': crs.module_name,
+            'student': f"{stu.first_name} {stu.last_name}",
+            'teacher': f"{tch.first_name} {tch.last_name}",
+            'status': att.status
+        })
+
+    return render_template('absences.html', absences=absences)
+
+
+
+# API pour récupérer les données d'absence
+@main.route('/api/absences', methods=['GET'])
+def api_absences():
+    results = db.session.query(attendance, students, courses, teachers)\
+        .join(students, attendance.student_id == students.id)\
+        .join(courses, attendance.course_id == courses.id)\
+        .join(teachers, courses.teacher_id == teachers.id)\
+        .all()
+
+    absences_data = []
+    for att, stu, crs, tch in results:
+        absences_data.append({
+            'date': crs.start_time.strftime('%Y-%m-%d'),
+            'course': crs.module_name,
+            'student': f"{stu.first_name} {stu.last_name}",
+            'teacher': f"{tch.first_name} {tch.last_name}"
+        })
+
+    return jsonify(absences_data), 200

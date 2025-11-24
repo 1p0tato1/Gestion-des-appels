@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des Absences{% endblock %}
+
+{% block content %}
+<!-- Tableau -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Cours</th>
+                        <th>Étudiant</th>
+                        <th>Professeur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if absences %}
+                    {% for absence in absences %}
+                    <tr>
+                        <td>{{ absence.date }}</td>
+                        <td>{{ absence.time }}</td>
+                        <td><span class="badge bg-secondary">{{ absence.course }}</span></td>
+                        <td class="fw-bold">{{ absence.student }}</td>
+                        <td class="text-muted">{{ absence.teacher }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            Aucune donnée trouvée pour les critères sélectionnés.
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
