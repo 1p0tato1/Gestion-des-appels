@@ -144,6 +144,7 @@ def admin_absences():
         .join(students, attendance.student_id == students.id)\
         .join(courses, attendance.course_id == courses.id)\
         .join(teachers, courses.teacher_id == teachers.id)\
+        .filter(attendance.is_validated == True)\
         .all()
 
     absences = []
