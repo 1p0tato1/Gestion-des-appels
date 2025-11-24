@@ -1,10 +1,9 @@
 # app/models.py
-from . import db # Importer l'instance 'db' créée dans __init__.py
-from datetime import datetime, timedelta # <--- 1. AJOUTER CECI
+from app import db, login_manager
+from datetime import datetime, timedelta 
+from flask_login import UserMixin
 
-# Traduction de la BDD en python
-
-class users(db.Model):
+class users(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     email = db.Column(db.String(100))
     password_hash = db.Column(db.String(100))
@@ -57,3 +56,7 @@ class attendance(db.Model):
     student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
     status = db.Column(db.String(100))
     is_validated = db.Column(db.Boolean, nullable=False)
+
+@login_manager.user_loader
+def load_user(user_id):
+    return users.query.get(int(user_id))

@@ -10,6 +10,7 @@ services:
       DB_USER: root
       DB_PASSWORD: rootpass
       DB_NAME: ma_base
+      SECRET_KEY: secretkey
     depends_on:
       db:
         condition: service_healthy 

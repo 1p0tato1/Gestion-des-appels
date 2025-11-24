@@ -5,7 +5,7 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 
 class Config:
     # Clé secrète pour Flask (pour les sessions etc...)
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'votre-cle-secrete-difficile-a-deviner'
+    SECRET_KEY = os.environ.get('SECRET_KEY')
     
     # Configuration de la BDD
     SQLALCHEMY_DATABASE_URI = (
