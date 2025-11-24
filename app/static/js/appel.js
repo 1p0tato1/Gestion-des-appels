@@ -8,7 +8,7 @@ const btnPresent = document.getElementById('btn-present');
 const btnAbsent = document.getElementById('btn-absent');
 const navPrev = document.getElementById('nav-prev');
 const navNext = document.getElementById('nav-next');
-const studentPhoto = document.getElementById('student-img');
+const studentPhoto = document.getElementById('student-photo');
 const studentFirst = document.getElementById('student-first');
 const studentLast = document.getElementById('student-last');
 const studentStatus = document.getElementById('student-status');
@@ -35,15 +35,12 @@ function redirectToRecap() {
 }
 
 function showPhoto(card, photo) {
-    studentPhoto.appendChild(photo);
     card.classList.remove("invisible");
     card.classList.add("visible");
 }
 
 function renderCurrent() {
     const card = document.getElementById("card-container");
-    card.classList.remove("visible");
-    card.classList.add("invisible");
     
     updateNavButtons();
     updateProgress();
@@ -75,17 +72,8 @@ function renderCurrent() {
         studentStatus.classList.add('text-muted');
     }
 
-    // Affiche la photo
-    studentPhoto.innerHTML = '';
-    const photo = document.createElement('img');
-    photo.className = 'student-photo shadow-lg';
-    photo.src = student.photo_url || '/static/img/default.png';
-    photo.alt = `${student.first_name || ''} ${student.last_name || ''}`.trim();
-    if (photo.complete) {
-        showPhoto(card, photo);
-    } else {
-        photo.onload = () => showPhoto(card, photo);
-    };
+    studentPhoto.src = student.photo_url || '/static/img/default.png';
+    studentPhoto.alt = `${student.first_name || ''} ${student.last_name || ''}`.trim();
 }
 
 function nextStudent() {
