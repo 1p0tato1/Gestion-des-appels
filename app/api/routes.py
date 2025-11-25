@@ -1,5 +1,6 @@
 from flask import request, jsonify
 from sqlalchemy import select, join, update, insert
+from flask_login import login_required
 import os
 from . import api_bp
 from .. import db
@@ -7,6 +8,7 @@ from ..models import *
 
 
 @api_bp.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
+@login_required
 def appel_api(course_id):
     if request.method == "GET":
         

@@ -1,11 +1,14 @@
 from flask import render_template
+from flask_login import login_required
 from sqlalchemy import select
 from . import main_bp
 from datetime import datetime
 from ..models import *
 from .. import db
 
+
 @main_bp.route('/')
+@login_required
 def index():
     current_teacher_id = 1
     stmt = select(courses).where(
@@ -18,6 +21,7 @@ def index():
                            now=datetime.now())
 
 @main_bp.route('/appel/<int:course_id>', methods=["GET"])
+@login_required
 def appel(course_id):
     course = courses.query.get_or_404(course_id)
     return render_template('appel.html', course_id=course_id)
@@ -42,5 +46,6 @@ def appel(course_id):
     return render_template('appel.html', course_id=course_id)
 
 @main_bp.route('/appel/<int:course_id>/recap', methods=["GET"])
+@login_required
 def recap(course_id):
     return render_template('recap.html', course_id=course_id)
