@@ -16,13 +16,14 @@
                 <!-- Recherche étudiant -->
                 <div class="col-md-3">
                     <label for="etudiant" class="form-label">Rechercher un étudiant</label>
-                    <input type="text" class="form-control" id="etudiant" name="etudiant" placeholder="Nom ou prénom">
+                    <input type="text" class="form-control" id="etudiant" name="etudiant" placeholder="Nom ou prénom"
+                        value="{{ filters.etudiant }}">
                 </div>
 
                 <!-- Date -->
                 <div class="col-md-3">
                     <label for="date" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="date" name="date">
+                    <input type="date" class="form-control" id="date" name="date" value="{{ filters.date }}">
                 </div>
 
                 <!-- Cours -->
@@ -30,6 +31,11 @@
                     <label for="cours" class="form-label">Cours</label>
                     <select class="form-select" id="cours" name="cours">
                         <option value="">Tous les cours</option>
+                        {% for course in courses_list %}
+                        <option value="{{ course }}" {% if filters.cours==course %}selected{% endif %}>
+                            {{ course }}
+                        </option>
+                        {% endfor %}
                     </select>
                 </div>
 
@@ -38,6 +44,11 @@
                     <label for="groupe" class="form-label">Classe/Groupe</label>
                     <select class="form-select" id="groupe" name="groupe">
                         <option value="">Tous les groupes</option>
+                        {% for group in groups_list %}
+                        <option value="{{ group }}" {% if filters.groupe==group %}selected{% endif %}>
+                            {{ group }}
+                        </option>
+                        {% endfor %}
                     </select>
                 </div>
 
@@ -46,6 +57,11 @@
                     <label for="professeur" class="form-label">Professeur</label>
                     <select class="form-select" id="professeur" name="professeur">
                         <option value="">Tous les professeurs</option>
+                        {% for teacher in teachers_list %}
+                        <option value="{{ teacher }}" {% if filters.professeur==teacher %}selected{% endif %}>
+                            {{ teacher }}
+                        </option>
+                        {% endfor %}
                     </select>
                 </div>
 
@@ -54,10 +70,11 @@
                     <label for="statut" class="form-label">Statut</label>
                     <select class="form-select" id="statut" name="statut">
                         <option value="">Tous les statuts</option>
-                        <option value="Present">Présent</option>
-                        <option value="Absent">Absent</option>
-                        <option value="Absent Justifie">Absent Justifié</option>
-                        <option value="Retard">Retard</option>
+                        <option value="Present" {% if filters.statut=='Present' %}selected{% endif %}>Présent</option>
+                        <option value="Absent" {% if filters.statut=='Absent' %}selected{% endif %}>Absent</option>
+                        <option value="Absent Justifie" {% if filters.statut=='Absent Justifie' %}selected{% endif %}>
+                            Absent Justifié</option>
+                        <option value="Retard" {% if filters.statut=='Retard' %}selected{% endif %}>Retard</option>
                     </select>
                 </div>
 
