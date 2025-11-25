@@ -2,12 +2,16 @@
 
 {% block title %}Liste des Absences{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/absences.css') }}">
+{% endblock %}
+
 {% block content %}
 <!-- Tableau -->
 <div class="card shadow-sm">
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table table-hover table-striped mb-0 align-middle">
+            <table class="table table-hover mb-0 align-middle">
                 <thead class="table-light">
                     <tr>
                         <th>Date</th>
@@ -20,7 +24,7 @@
                 <tbody>
                     {% if absences %}
                     {% for absence in absences %}
-                    <tr>
+                    <tr class="row-{{ absence.status|replace(' ', '-') }}">
                         <td>{{ absence.date }}</td>
                         <td>{{ absence.time }}</td>
                         <td><span class="badge bg-secondary">{{ absence.course }}</span></td>

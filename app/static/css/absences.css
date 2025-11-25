@@ -1,0 +1,83 @@
+/* Étudiant présent - fond vert */
+table.table tbody tr.row-Present {
+    background-color: #d4f4dd !important;
+}
+
+table.table tbody tr.row-Present td {
+    background-color: #d4f4dd !important;
+    color: #2d3748 !important;
+    border-bottom: 2px solid #c1e7cc !important;
+}
+
+table.table tbody tr.row-Present .badge {
+    background-color: rgba(243, 243, 243, 0.677) !important;
+    color: #2d3748 !important;
+}
+
+table.table tbody tr.row-Present .text-muted,
+table.table tbody tr.row-Present .fw-bold {
+    color: #2d3748 !important;
+}
+
+/* Étudiant absent - fond rouge */
+table.table tbody tr.row-Absent {
+    background-color: #ffd4d8 !important;
+}
+
+table.table tbody tr.row-Absent td {
+    background-color: #ffd4d8 !important;
+    color: #2d3748 !important;
+    border-bottom: 2px solid #ffc1c7 !important;
+}
+
+table.table tbody tr.row-Absent .badge {
+    background-color: rgba(243, 243, 243, 0.677) !important;
+    color: #2d3748 !important;
+}
+
+table.table tbody tr.row-Absent .text-muted,
+table.table tbody tr.row-Absent .fw-bold {
+    color: #2d3748 !important;
+}
+
+/* Étudiant absent justifié - fond orange */
+table.table tbody tr.row-Absent-Justifie {
+    background-color: #fff3cd !important;
+}
+
+table.table tbody tr.row-Absent-Justifie td {
+    background-color: #fff3cd !important;
+    color: #2d3748 !important;
+    border-bottom: 2px solid #ffe8a8 !important;
+}
+
+table.table tbody tr.row-Absent-Justifie .badge {
+    background-color: rgba(243, 243, 243, 0.677) !important;
+    color: #2d3748 !important;
+}
+
+table.table tbody tr.row-Absent-Justifie .text-muted,
+table.table tbody tr.row-Absent-Justifie .fw-bold {
+    color: #2d3748 !important;
+}
+
+/* Étudiant en retard - fond vert doux (même que présent) */
+table.table tbody tr.row-Retard {
+    background-color: #d4f4dd !important;
+}
+
+table.table tbody tr.row-Retard td {
+    background-color: #d4f4dd !important;
+    color: #2d3748 !important;
+    border-bottom: 2px solid #c1e7cc !important;
+}
+
+table.table tbody tr.row-Retard .badge {
+    background-color: rgba(243, 243, 243, 0.677) !important;
+    color: #2d3748 !important;
+}
+
+table.table tbody tr.row-Retard .text-muted,
+table.table tbody tr.row-Retard .fw-bold {
+    color: #2d3748 !important;
+}
