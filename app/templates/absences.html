@@ -100,7 +100,6 @@
                 <thead class="table-light">
                     <tr>
                         <th>Étudiant</th>
-                        <th>ID Étudiant</th>
                         <th>Date</th>
                         <th>Heure</th>
                         <th>Cours</th>
@@ -113,7 +112,6 @@
                     {% for absence in absences %}
                     <tr class="row-{{ absence.status|replace(' ', '-') }}">
                         <td class="fw-bold">{{ absence.student }}</td>
-                        <td>{{ absence.student_id }}</td>
                         <td>{{ absence.date }}</td>
                         <td>{{ absence.time }}</td>
                         <td><span class="badge bg-secondary">{{ absence.course }}</span></td>
