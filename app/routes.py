@@ -270,7 +270,7 @@ def api_absences():
     absences_data = []
     for att, stu, crs, tch in results:
         absences_data.append({
-            'date': crs.start_time.strftime('%Y-%m-%d'),
+            'date': crs.start_time.strftime('%d-%m-%Y'),
             'course': crs.module_name,
             'student': f"{stu.first_name} {stu.last_name}",
             'teacher': f"{tch.first_name} {tch.last_name}"
