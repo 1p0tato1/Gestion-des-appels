@@ -4,50 +4,50 @@
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/appel.css') }}">
 
-<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
-    <div id="card-container" class="card card-main">
 
-        <!-- Navigation Précédent / Suivant -->
-        <div class="d-flex justify-content-between align-items-center mx-3 mt-2">
-            <button id="nav-prev" class="btn btn-outline-primary">Précédent</button>
-            <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
-        </div>
+<div id="card-container" class="card card-main">
+
+    <!-- Navigation Précédent / Suivant -->
+    <div class="d-flex justify-content-between align-items-center mx-3 mt-2">
+        <button id="nav-prev" class="btn btn-outline-primary">Précédent</button>
+        <button id="nav-next" class="btn btn-outline-primary">Suivant</button>
+    </div>
             
-        <div id ="student-container" class="card-body p-2 p-md-5 pb-md-4">
-            <!-- Placeholder -->
-            <div class="text-center mb-3 mb-md-4">
-                <div class="mx-2 mb-4">
-                    <img id="student-photo" class="shadow-lg">
-                </div> 
+    <div id ="student-container" class="card-body p-2 p-md-5 pb-md-4">
+        <!-- Placeholder -->
+        <div class="text-center mb-3 mb-md-4">
+            <div class="mx-2 mb-4">
+                <img id="student-photo" class="shadow-lg">
+            </div> 
 
-                <h1 class="display-4 student-name mb-2">
-                    <span id="student-first"></span> <span id="student-last" class="text-primary"></span>
-                </h1>
+            <h1 class="display-4 student-name mb-2">
+                <span id="student-first"></span> <span id="student-last" class="text-primary"></span>
+            </h1>
 
-                <div class="status-indicator">
-                    Statut actuel : <span id="student-status" class="text-muted">Non défini</span>
-                </div>
+            <div class="status-indicator">
+                Statut actuel : <span id="student-status" class="text-muted">Non défini</span>
             </div>
-
-            <!-- Boutons Présent / Absent -->
-            <div class="d-flex gap-2 justify-content-center">
-                <button id="btn-absent" class="btn btn-danger btn-action btn-lg py-3 flex-fill">
-                    ABSENT
-                </button>
-
-                <button id="btn-present" class="btn btn-success btn-action btn-lg py-3 flex-fill">
-                    PRÉSENT
-                </button>
-            </div>
-
         </div>
 
-        <!-- Barre de progression -->
-        <div class="progress" style="height: 10px;">
-            <div id="progress-bar" class="progress-bar bg-primary" role="progressbar" style="width: 0%;"></div>
+        <!-- Boutons Présent / Absent -->
+        <div class="d-flex gap-2 justify-content-center">
+            <button id="btn-absent" class="btn btn-danger btn-action btn-lg py-3 flex-fill">
+                ABSENT
+            </button>
+
+            <button id="btn-present" class="btn btn-success btn-action btn-lg py-3 flex-fill">
+                PRÉSENT
+            </button>
         </div>
+
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="progress" style="height: 10px;">
+        <div id="progress-bar" class="progress-bar bg-primary" role="progressbar" style="width: 0%;"></div>
     </div>
 </div>
+
 
 <script>
     const courseId = {{course_id}};

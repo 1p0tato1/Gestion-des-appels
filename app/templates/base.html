@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 </head>
 
-<body>
+<body class="d-flex flex-column h-100" style="min-height: 100dvh">
 
 <nav class="navbar navbar-expand-lg navbar-green">
     <div class="container-fluid">
@@ -17,7 +17,9 @@
     </div>
 </nav>
 
-{% block content %}{% endblock %}
+<div class="flex-fill d-flex align-items-center justify-content-center">
+    {% block content %}{% endblock %}
+</div>
 
 <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
 </body>
