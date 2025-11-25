@@ -12,6 +12,7 @@
     {% endif %}
 
     <form method="POST">
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
         <div class="mb-3"> <!-- partie identifiant -->
             <label for="identifiant" class="form-label">Email</label>
             <input type="text" name="identifiant" class="form-control" required>

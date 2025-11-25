@@ -21,7 +21,11 @@ def login():
         
         if user and user.check_password(password):
             login_user(user)
-            return jsonify({'status': 'success'}), 200
+            
+            next_page = request.form.get('next')
+            if not next_page or not next_page.startswith('/'):
+                next_page = url_for('main.index')
+            return jsonify({'next_page': next_page}), 200
         else:
             return jsonify({'status': 'error', 'message': 'Email ou mot de passe incorrect.'}), 401
     
