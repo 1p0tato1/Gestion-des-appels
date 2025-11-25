@@ -187,6 +187,9 @@ def admin_absences():
     if statut_filter:
         query = query.filter(attendance.status == statut_filter)
 
+    # Tri par ordre alphabétique (Nom, Prénom)
+    query = query.order_by(students.last_name, students.first_name)
+
     results = query.all()
 
     # Récupération des listes pour les dropdowns
@@ -198,7 +201,8 @@ def admin_absences():
     absences = []
     for att, stu, crs, tch, grp in results:
         absences.append({
-            'student': f"{stu.first_name} {stu.last_name}",
+            'attendance_id': att.id,
+            'student': f"{stu.last_name.upper()} {stu.first_name}",
             'student_id': stu.id,
             'date': crs.start_time.strftime('%d-%m-%Y'),
             'time': f"{crs.start_time.strftime('%H:%M')} - {crs.end_time.strftime('%H:%M')}",
@@ -222,6 +226,36 @@ def admin_absences():
                              'statut': statut_filter
                          })
 
+
+
+# API pour basculer le statut justifié/non justifié
+@main.route('/api/absences/<int:attendance_id>/toggle-justified', methods=['POST'])
+def toggle_justified(attendance_id):
+    try:
+        # Récupérer l'enregistrement d'absence
+        att = db.session.query(attendance).filter(attendance.id == attendance_id).first()
+        
+        if not att:
+            return jsonify({'error': 'Absence non trouvée'}), 404
+        
+        # Basculer entre Absent et Absent Justifie
+        if att.status == 'Absent':
+            att.status = 'Absent Justifie'
+        elif att.status == 'Absent Justifie':
+            att.status = 'Absent'
+        else:
+            return jsonify({'error': 'Le statut doit être Absent ou Absent Justifie'}), 400
+        
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'new_status': att.status
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': str(e)}), 500
 
 
 # API pour récupérer les données d'absence

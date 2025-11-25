@@ -37,3 +37,8 @@ services:
       - 8080:8080
     depends_on:
       - db
+
+  # Serveur : db
+  # Utilisateur : root
+  # Mot de passe : rootpass
+  # Base de données : ma_base
