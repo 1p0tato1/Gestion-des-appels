@@ -1,5 +1,5 @@
-from flask import render_template, redirect, url_for, request, flash, jsonify
-from flask_login import login_user, logout_user, login_required, current_user
+from flask import render_template, redirect, url_for, request, jsonify
+from flask_login import login_user, logout_user, current_user
 from sqlalchemy import select
 from . import auth_bp
 from .. import db
@@ -14,10 +14,10 @@ def login():
         return render_template('login.html')
     
     if request.method == 'POST':
-        email = request.form.get('email')
+        email = request.form.get('identifiant')
         password = request.form.get('password')
         user = db.session.execute(
-            select(users).where(users.email == email)).scalars().all()
+            select(users).where(users.email == email)).scalars().first()
         
         if user and user.check_password(password):
             login_user(user)
