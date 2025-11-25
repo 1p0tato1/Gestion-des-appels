@@ -138,22 +138,24 @@ def recap(course_id):
 # Interface administrateur pour visualiser les absences
 @main.route('/admin/absences')
 def admin_absences():
-    # Récupération des données de présence avec les informations liées 
-    # aux étudiants, cours et intervenants
-    results = db.session.query(attendance, students, courses, teachers)\
+    results = db.session.query(attendance, students, courses, teachers, groups)\
         .join(students, attendance.student_id == students.id)\
         .join(courses, attendance.course_id == courses.id)\
         .join(teachers, courses.teacher_id == teachers.id)\
+        .join(student_groups, students.id == student_groups.student_id)\
+        .join(groups, student_groups.group_id == groups.id)\
         .filter(attendance.is_validated == True)\
         .all()
 
     absences = []
-    for att, stu, crs, tch in results:
+    for att, stu, crs, tch, grp in results:
         absences.append({
-            'date': crs.start_time.strftime('%Y-%m-%d'),
+            'student': f"{stu.first_name} {stu.last_name}",
+            'student_id': stu.id,
+            'date': crs.start_time.strftime('%d-%m-%Y'),
             'time': f"{crs.start_time.strftime('%H:%M')} - {crs.end_time.strftime('%H:%M')}",
             'course': crs.module_name,
-            'student': f"{stu.first_name} {stu.last_name}",
+            'group': grp.name,
             'teacher': f"{tch.first_name} {tch.last_name}",
             'status': att.status
         })
