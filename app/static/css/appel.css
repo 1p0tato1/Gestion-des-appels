@@ -14,9 +14,23 @@
     display: inline-block;
     margin-top: 10px;
 }
-.student-photo {
-    width: 175px;      
-    height: 175px;      
+
+#student-photo {
+    aspect-ratio: 3/4;
+    height: 100%; 
     object-fit: cover;   
     border: 5px solid white; 
+}
+
+#card-container {
+    width:100%;
+    max-width: 800px;
+}
+
+#nav-prev {
+    touch-action: manipulation;
+}
+
+#nav-next {
+    touch-action: manipulation;
 }

@@ -5,7 +5,7 @@ const studentsContainer = document.getElementById("students-container");
 
 function createCard(student) {
     const col = document.createElement("div");
-    col.classList.add("col-12", "col-sm-6", "col-md-4", "col-lg-2");
+    col.classList.add("col-4", "col-md-3", "col-lg-2", "student-box");
 
     const card = document.createElement("div");
     card.classList.add("student-card");
@@ -14,19 +14,14 @@ function createCard(student) {
     const photoContainer = document.createElement("div");
     photoContainer.classList.add("student-photo-container");
 
-    student.photo = student.photo || 'default.png'; // à changer
-    if (student.photo) {
+    student.photo_url = student.photo_url || 'default.png'; // à changer
+    if (student.photo_url) {
         const img = document.createElement("img");  
-        img.src = `/static/img/${student.photo}`;
-        img.alt = `Photo de ${student.firstName} ${student.lastName}`;
+        img.src = student.photo_url || '/static/img/default.png';
+        img.alt = `Photo de ${student.first_name} ${student.last_name}`;
         img.classList.add("student-photo");
         photoContainer.appendChild(img);
-    } else {
-        const fallback = document.createElement("div"); //photo defaut plutot 
-        fallback.classList.add("student-photo-fallback");
-        fallback.textContent = "Pas de photo";
-        photoContainer.appendChild(fallback);
-    }
+    } 
 
     // --- info ---
     const info = document.createElement("div");
@@ -40,12 +35,12 @@ function createCard(student) {
     nameDiv.classList.add("student-name");
     last_name.classList.add("text-primary");
     
-    first_name.textContent = student.firstName || '';
-    last_name.textContent = student.lastName || '';
+    first_name.textContent = student.first_name || '';
+    last_name.textContent = student.last_name || '';
 
     // --- Status ---
     const statusBtn = document.createElement("button");
-    statusBtn.classList.add("btn", "btn-sm", "mt-2");
+    statusBtn.classList.add("btn", "btn-sm", "mt-1", "mt-md-2");
     updateStatusButton(student, statusBtn);
     statusBtn.onclick = async () => changeStatus(student, statusBtn);
 
@@ -64,11 +59,11 @@ function createCard(student) {
 }
 
 function updateStatusButton(student, btn) {
-    const status = student.currentStatus;
+    const status = student.current_status;
     btn.textContent = 
         status === "present" ? "Présent" :
         status === "absent" ? "Absent" :
-        "Non défini";
+        "Inconnu";
 
     // reset classes
     btn.classList.remove("btn-success", "btn-danger", "btn-secondary");
@@ -96,12 +91,12 @@ async function renderStudents() {
 }
 
 async function changeStatus(student, btn) {
-    student.currentStatus = student.currentStatus === "present" ? "absent" : "present";
+    student.current_status = student.current_status === "present" ? "absent" : "present";
     updateStatusButton(student, btn);
     await fetch(`/api/appel/${courseId}`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({student_id: student.id, status: student.currentStatus})
+        body: JSON.stringify({student_id: student.id, status: student.current_status})
     })
 }
 document.addEventListener("DOMContentLoaded", () => {
