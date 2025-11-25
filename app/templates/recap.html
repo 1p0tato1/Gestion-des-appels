@@ -17,7 +17,8 @@
     </div>
 </div>
 <script>
-    const courseId = {{course_id}};
+    window.courseId = {{ course_id }};
+    window.isValidated = {{ 'true' if is_validated else 'false' }};
 </script>
 
 <script type="module" src="{{ url_for('static', filename='js/recap.js') }}"></script>

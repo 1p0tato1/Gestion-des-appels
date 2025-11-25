@@ -84,15 +84,18 @@
 
             {% for course in courses %}
 
+            {% set is_validated = course.is_validated() %}
             {% set is_active = course.is_open_for_attendance() %}
             {% set is_past = course.end_time < now %} <div class="card mb-4 p-3 course-card 
-                    {% if is_active %} course-active 
+                    {% if is_validated %} course-past
+                    {% elif is_active %} course-active 
                     {% elif is_past %} course-past 
                     {% else %} course-future {% endif %}">
 
                 <div class="row align-items-center">
 
                     <div class="col-md-3 text-center border-end">
+                        <div class="text-muted fw-bold mb-1">{{ course.start_time.strftime('%d/%m/%Y') }}</div>
                         <div class="time-box">{{ course.start_time.strftime('%H:%M') }}</div>
                         <div class="text-muted fw-bold">{{ course.end_time.strftime('%H:%M') }}</div>
                     </div>
@@ -101,7 +104,11 @@
                         <h4 class="mb-1 fw-bold text-dark">{{ course.module_name }}</h4>
 
                         <div class="mt-2">
-                            {% if is_active %}
+                            {% if is_validated %}
+                            <span class="badge bg-info rounded-pill px-3">
+                                <i class="bi bi-check-circle-fill"></i> Appel Validé
+                            </span>
+                            {% elif is_active %}
                             <span class="badge bg-success rounded-pill px-3">
                                 <i class="bi bi-broadcast"></i> En cours / Appel ouvert
                             </span>
@@ -115,7 +122,13 @@
 
                     <div class="col-md-3 text-end">
 
-                        {% if is_active %}
+                        {% if is_validated %}
+                        <a href="{{ url_for('main.recap', course_id=course.id) }}"
+                            class="btn btn-info w-100 fw-bold py-2 shadow-sm text-white">
+                            👁️ Voir le récap
+                        </a>
+
+                        {% elif is_active %}
                         <a href="{{ url_for('main.appel', course_id=course.id) }}"
                             class="btn btn-success w-100 fw-bold py-2 shadow-sm">
                             ✅ Faire l'appel

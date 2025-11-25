@@ -206,7 +206,7 @@ BEGIN
         SET v_module = SUBSTRING_INDEX(SUBSTRING_INDEX(lst_modules, ',', FLOOR(1 + RAND() * (LENGTH(lst_modules) - LENGTH(REPLACE(lst_modules, ',', '')) + 1))), ',', -1);
         
         -- Dates
-        SET @start_dt = DATE_ADD(NOW(), INTERVAL FLOOR(RAND() * 30) DAY); -- Dans les 30 prochains jours
+        SET @start_dt = DATE_ADD(NOW(), INTERVAL FLOOR(RAND() * 30) - 15 DAY); -- Entre -15 et +15 jours
         SET @end_dt = DATE_ADD(@start_dt, INTERVAL 2 HOUR);
 
         INSERT INTO courses (teacher_id, module_name, start_time, end_time) 
@@ -255,7 +255,7 @@ BEGIN
         sg.student_id,
         -- Choix statut aléatoire via ELT hack (ici plus simple avec CASE ou ELT car statuts fixes)
         ELT(FLOOR(1 + RAND() * 4), 'Present', 'Absent Justifie', 'Absent', 'Retard'),
-        IF(RAND() > 0.1, 1, 0) -- 90% validés
+        IF(c.end_time < NOW() AND RAND() > 0.1, 1, 0) -- Validé seulement si passé (90% chance)
     FROM courses c
     JOIN course_groups cg ON c.id = cg.course_id
     JOIN student_groups sg ON cg.group_id = sg.group_id;
