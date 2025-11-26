@@ -53,6 +53,12 @@ body {
 
 /* Boutons de navigation (précédent/suivant) */
 .nav-btn {
+    touch-action: manipulation;
     border-radius: 10px;
     font-size: 0.9rem;
+}
+
+.error-message {
+    color:red;
+    text-align:center;
 }

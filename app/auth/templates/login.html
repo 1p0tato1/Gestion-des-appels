@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - Gestion Appel{% endblock %}
+
+{% block content %}
+
+<div class="card card-main p-4" style="width: 100%; max-width: 500px; max-height: 400px">
+    <h3 class="text-center mb-3">Connexion</h3>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+        <div class="mb-3"> <!-- partie identifiant -->
+            <label for="identifiant" class="form-label">Email</label>
+            <input type="text" name="identifiant" class="form-control" required>
+        </div>
+
+        <div class="mb-4"> <!-- partie mdp -->
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Se connecter</button> <!-- bouton -->
+    </form>
+</div>
+
+
+<script type="text/javascript" src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+{% endblock %}

@@ -1,24 +1,25 @@
 from flask import Flask
 from config import Config
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
 
 db = SQLAlchemy()
-
+login_manager = LoginManager()
 
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # Initialisation des extensions avec l'application
+    login_manager.init_app(app)
+    login_manager.login_view = "/login"
+
     db.init_app(app)
 
-    # Import et enregistrement des blueprints
-    from app import models
-
-    # Importer le Blueprint (après la création de 'app' et 'db')
-    from .routes import main as main_blueprint
-    
-    # Enregistrer le Blueprint sur l'application
-    app.register_blueprint(main_blueprint)
+    from .auth import auth_bp
+    from .main import main_bp
+    from .api import api_bp
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(main_bp)
+    app.register_blueprint(api_bp)   
 
     return app

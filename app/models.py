@@ -1,14 +1,20 @@
 # app/models.py
-from . import db # Importer l'instance 'db' créée dans __init__.py
-from datetime import datetime, timedelta # <--- 1. AJOUTER CECI
+from app import db, login_manager
+from datetime import datetime, timedelta 
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 
-# Traduction de la BDD en python
-
-class users(db.Model):
+class users(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     email = db.Column(db.String(100))
-    password_hash = db.Column(db.String(100))
+    password_hash = db.Column(db.String(255))
     role = db.Column(db.String(100))
+    
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
 
 class students(db.Model):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
@@ -57,3 +63,7 @@ class attendance(db.Model):
     student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
     status = db.Column(db.String(100))
     is_validated = db.Column(db.Boolean, nullable=False)
+
+@login_manager.user_loader
+def load_user(user_id):
+    return users.query.get(int(user_id))
