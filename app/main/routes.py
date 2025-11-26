@@ -5,7 +5,7 @@ from . import main_bp
 from datetime import datetime
 from ..models import *
 from .. import db
-
+from ..auth.authorization import role_required
 
 @main_bp.route('/')
 @login_required
@@ -22,6 +22,7 @@ def index():
 
 @main_bp.route('/appel/<int:course_id>', methods=["GET"])
 @login_required
+@role_required('teacher')
 def appel(course_id):
     course = courses.query.get_or_404(course_id)
     # --- SÉCURITÉ TEMPORELLE ---
@@ -43,6 +44,7 @@ def recap(course_id):
 # Interface administrateur pour visualiser les absences
 @main_bp.route('/admin/absences')
 @login_required
+@role_required('admin')
 def admin_absences():
     # Récupération des paramètres de filtrage
     etudiant_search = request.args.get('etudiant', '').strip()

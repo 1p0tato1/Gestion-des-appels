@@ -15,6 +15,9 @@ class users(db.Model, UserMixin):
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+    
+    def has_role(self, role_name):
+        return self.role == role_name
 
 class students(db.Model):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
