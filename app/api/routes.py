@@ -8,17 +8,15 @@ from ..models import *
 
 
 @api_bp.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
-@login_required
 def appel_api(course_id):
     if request.method == "GET":
         
-    # --- 1. Requête des étudiants ayant un statut non validés
-
+    # --- 1. Requête des étudiants ayant un statut (validé ou non)
         statuses = {
             att.student_id: att.status 
             for att in db.session.execute(
                 select(attendance)
-                .where(attendance.course_id == course_id, attendance.is_validated == False)
+                .where(attendance.course_id == course_id)
             ).scalars().all()
             }
 
@@ -55,6 +53,18 @@ def appel_api(course_id):
         if not data or 'student_id' not in data or 'status' not in data:
             return jsonify({'message': 'Données (student_id ou status) manquantes dans la requête POST.'}), 400
         
+        # Check if already validated
+        existing_validated = db.session.execute(
+            select(attendance).where(
+                attendance.student_id == data["student_id"],
+                attendance.course_id == course_id,
+                attendance.is_validated == True
+            )
+        ).scalars().first()
+        
+        if existing_validated:
+             return jsonify({'message': 'L\'appel a déjà été validé pour cet étudiant.'}), 403
+
         try:
             update_stmt = (
                 update(attendance)
@@ -136,3 +146,51 @@ def api_absences():
         })
 
     return jsonify(absences_data), 200
+
+
+@api_bp.route('/api/appels/valider', methods=['POST'])
+@login_required
+def valider_appel():
+    data = request.get_json()
+    course_id = data.get('course_id')
+    
+    if not course_id:
+        return jsonify({'message': 'Course ID is required'}), 400
+
+    # 1. Récupérer tous les étudiants du cours
+    stmt_students = select(students.id).select_from(
+        join(students, student_groups, students.id == student_groups.student_id)
+        .join(groups, student_groups.group_id == groups.id)
+        .join(course_groups, groups.id == course_groups.group_id)
+    ).where(
+        course_groups.course_id == course_id
+    )
+    all_student_ids = db.session.execute(stmt_students).scalars().all()
+    
+    # 2. Récupérer les statuts existants
+    stmt_attendance = select(attendance).where(attendance.course_id == course_id)
+    attendance_records = db.session.execute(stmt_attendance).scalars().all()
+    attendance_map = {att.student_id: att.status for att in attendance_records}
+    
+    # 3. Vérifier que tous les étudiants ont un statut
+    missing_students = []
+    for student_id in all_student_ids:
+        if student_id not in attendance_map or not attendance_map[student_id]:
+            missing_students.append(student_id)
+            
+    if missing_students:
+        return jsonify({'message': 'Tous les étudiants doivent avoir un statut avant de valider.'}), 400
+
+    # 4. Valider l'appel (is_validated = True)
+    try:
+        update_stmt = (
+            update(attendance)
+            .where(attendance.course_id == course_id)
+            .values(is_validated=True)
+        )
+        db.session.execute(update_stmt)
+        db.session.commit()
+        return jsonify({'message': 'Appel validé avec succès'}), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'message': f'Erreur lors de la validation: {str(e)}'}), 500

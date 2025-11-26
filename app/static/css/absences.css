@@ -1,42 +1,42 @@
 /* Étudiant présent - fond vert */
-table.table tbody tr.row-Present {
+table.table tbody tr.row-present {
     background-color: #d4f4dd !important;
 }
 
-table.table tbody tr.row-Present td {
+table.table tbody tr.row-present td {
     background-color: #d4f4dd !important;
     color: #2d3748 !important;
     border-bottom: 2px solid #c1e7cc !important;
 }
 
-table.table tbody tr.row-Present .badge {
+table.table tbody tr.row-present .badge {
     background-color: rgba(243, 243, 243, 0.677) !important;
     color: #2d3748 !important;
 }
 
-table.table tbody tr.row-Present .text-muted,
-table.table tbody tr.row-Present .fw-bold {
+table.table tbody tr.row-present .text-muted,
+table.table tbody tr.row-present .fw-bold {
     color: #2d3748 !important;
 }
 
 /* Étudiant absent - fond rouge */
-table.table tbody tr.row-Absent {
+table.table tbody tr.row-absent {
     background-color: #ffd4d8 !important;
 }
 
-table.table tbody tr.row-Absent td {
+table.table tbody tr.row-absent td {
     background-color: #ffd4d8 !important;
     color: #2d3748 !important;
     border-bottom: 2px solid #ffc1c7 !important;
 }
 
-table.table tbody tr.row-Absent .badge {
+table.table tbody tr.row-absent .badge {
     background-color: rgba(243, 243, 243, 0.677) !important;
     color: #2d3748 !important;
 }
 
-table.table tbody tr.row-Absent .text-muted,
-table.table tbody tr.row-Absent .fw-bold {
+table.table tbody tr.row-absent .text-muted,
+table.table tbody tr.row-absent .fw-bold {
     color: #2d3748 !important;
 }
 

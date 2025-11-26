@@ -109,11 +109,11 @@ CREATE TABLE `courses` (
 LOCK TABLES `courses` WRITE;
 /*!40000 ALTER TABLE `courses` DISABLE KEYS */;
 INSERT INTO `courses` VALUES
-(1,1,'Mathématiques Avancées','2025-11-25 08:00:00','2025-11-25 09:30:00'),
-(2,2,'Physique Appliquée','2025-11-25 09:30:00','2025-11-25 11:00:00'),
-(3,3,'Informatique','2025-11-25 11:00:00','2025-11-25 12:30:00'),
-(4,4,'Chimie Organique','2025-11-25 12:30:00','2025-11-25 14:00:00'),
-(5,5,'Génie Civil','2025-11-25 14:00:00','2025-11-25 15:30:00');
+(1,1,'Mathématiques Avancées','2025-11-26 08:00:00','2025-11-25 09:30:00'),
+(2,2,'Physique Appliquée','2025-11-26 09:30:00','2025-11-25 11:00:00'),
+(3,3,'Informatique','2025-11-26 11:00:00','2025-11-25 12:30:00'),
+(4,4,'Chimie Organique','2025-11-26 12:30:00','2025-11-25 14:00:00'),
+(5,5,'Génie Civil','2025-11-26 14:00:00','2025-11-25 15:30:00');
 /*!40000 ALTER TABLE `courses` ENABLE KEYS */;
 UNLOCK TABLES;
 

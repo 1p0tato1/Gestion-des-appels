@@ -1,4 +1,4 @@
-from flask import render_template, request
+from flask import render_template, request, redirect, url_for
 from flask_login import login_required
 from sqlalchemy import select
 from . import main_bp
@@ -24,31 +24,21 @@ def index():
 @login_required
 def appel(course_id):
     course = courses.query.get_or_404(course_id)
-    return render_template('appel.html', course_id=course_id)
     # --- SÉCURITÉ TEMPORELLE ---
-    # Si l'heure actuelle est supérieure à l'heure de fin du cours
-    if datetime.now() > course.end_time:
-        # C'est fini ! On empêche l'accès.
-        print(f"⚠️ Tentative d'accès à un cours terminé (ID: {course_id})")
-        return redirect(url_for('main.index'))
+    # if datetime.now() > course.end_time:
+        # return redirect(url_for('main.index')) DESACTIVE POUR TEST
+    
+    # --- SÉCURITÉ VALIDATION ---
+    if course.is_validated():
+        return redirect(url_for('main.recap', course_id=course_id))
     # ---------------------------
-
-    # 2. Calculer le Précédent et le Suivant (Navigation)
-    # ... (votre code existant de navigation) ...
-
-    # 3. Gestion du POST (Enregistrement)
-    if request.method == 'POST':
-        # ... (votre code existant d'enregistrement) ...
-        pass
-
-    # 4. Affichage
-
     return render_template('appel.html', course_id=course_id)
 
 @main_bp.route('/appel/<int:course_id>/recap', methods=["GET"])
 @login_required
 def recap(course_id):
-    return render_template('recap.html', course_id=course_id)
+    course = courses.query.get_or_404(course_id)
+    return render_template('recap.html', course_id=course_id, is_validated=course.is_validated())
 
 # Interface administrateur pour visualiser les absences
 @main_bp.route('/admin/absences')
