@@ -188,7 +188,11 @@ def admin_absences():
         query = query.filter(attendance.status == statut_filter)
 
     # Tri par ordre alphabétique (Nom, Prénom)
-    query = query.order_by(students.last_name, students.first_name)
+    query = query.order_by(
+        courses.start_time.desc(),
+        students.last_name.asc(),
+        students.first_name.asc()
+    )
 
     results = query.all()
 
