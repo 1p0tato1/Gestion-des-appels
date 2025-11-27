@@ -58,7 +58,7 @@ L'interface principale est accessible à l'adresse : [http://localhost:5000](htt
 
 *   **Connexion :** [http://localhost:5000/login](http://localhost:5000/login)
 *   **Accueil Professeur :** [http://localhost:5000/](http://localhost:5000/)
-*   **Faire l'appel :** `http://localhost:5000/appel/<id_cours>` (ex: `/appel/1`, `/appel/2`...)
+*   **Faire l'appel :** `http://localhost:5000/teacher/appel/<id_cours>` (ex: `/teacher/appel/1`, `/teacher/appel/2`...)
     > Faites l'appel et vous serez redirigé à la fin vers la page de récapitulatif. Vous pourrez y modifier les statuts des étudiants si nécessaire et valider l'appel.
 *   **Administration Absences :** [http://localhost:5000/admin/absences](http://localhost:5000/admin/absences)
     > Permet de voir tous les récapitulatifs de tous les appels en tant qu'administrateur.

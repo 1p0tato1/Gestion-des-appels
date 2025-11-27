@@ -1,14 +1,26 @@
 from flask import render_template, request, redirect, url_for
-from flask_login import login_required
+from flask_login import login_required, current_user
 from . import main_bp
 from datetime import datetime
 from ..models import *
 from .. import db
 from ..auth.authorization import role_required
 
-@main_bp.route('/')
+@main_bp.route('/') # Page d'accueil différente selon le rôle
 @login_required
-def index():
+def home():
+    if current_user.has_role("admin"):
+        return redirect(url_for('main.admin_absences'))
+    elif current_user.has_role("teacher"):
+        return redirect(url_for('main.teacher'))
+    else:
+        return "Accès non autorisé"
+
+
+@main_bp.route('/teacher')
+@login_required
+@role_required('teacher')
+def teacher():
     current_teacher_id = 1
     my_courses = Course.query.filter_by(teacher_id=current_teacher_id).order_by(Course.start_time).all()
     return render_template(
@@ -17,14 +29,14 @@ def index():
         now=datetime.now()
     )
     
-@main_bp.route('/appel/<int:course_id>', methods=["GET"])
+@main_bp.route('/teacher/appel/<int:course_id>', methods=["GET"])
 @login_required
 @role_required('teacher')
 def appel(course_id):
     course = Course.query.get_or_404(course_id)
     # --- SÉCURITÉ TEMPORELLE ---
     # if datetime.now() > course.end_time:
-        # return redirect(url_for('main.index')) DESACTIVE POUR TEST
+        # return redirect(url_for('main.home')) DESACTIVE POUR TEST
     
     # --- SÉCURITÉ VALIDATION ---
     if course.is_validated():
@@ -32,7 +44,7 @@ def appel(course_id):
     # ---------------------------
     return render_template('appel.html', course_id=course_id)
 
-@main_bp.route('/appel/<int:course_id>/recap', methods=["GET"])
+@main_bp.route('/teacher/appel/<int:course_id>/recap', methods=["GET"])
 @login_required
 @role_required('teacher')
 def recap(course_id):

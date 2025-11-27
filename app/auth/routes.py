@@ -1,14 +1,15 @@
 from flask import render_template, redirect, url_for, request, jsonify
-from flask_login import login_user, logout_user, current_user
+from flask_login import login_user, logout_user, current_user, login_required
 from sqlalchemy import select
 from . import auth_bp
 from .. import db
 from..models import User
 
+
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('main.index'))
+        return redirect(url_for('main.home'))
     
     if request.method == 'GET':
         return render_template('login.html')
@@ -24,8 +25,13 @@ def login():
             
             next_page = request.form.get('next')
             if not next_page or not next_page.startswith('/'):
-                next_page = url_for('main.index')
+                next_page = url_for('main.home')
             return jsonify({'next_page': next_page}), 200
         else:
             return jsonify({'status': 'error', 'message': 'Email ou mot de passe incorrect.'}), 401
     
+@auth_bp.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('auth.login'))
