@@ -3,7 +3,7 @@ from flask_login import login_user, logout_user, current_user
 from sqlalchemy import select
 from . import auth_bp
 from .. import db
-from..models import users
+from..models import User
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
@@ -17,7 +17,7 @@ def login():
         email = request.form.get('identifiant')
         password = request.form.get('password')
         user = db.session.execute(
-            select(users).where(users.email == email)).scalars().first()
+            select(User).where(User.email == email)).scalars().first()
         
         if user and user.check_password(password):
             login_user(user)
