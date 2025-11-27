@@ -21,7 +21,7 @@ def index():
     
 @main_bp.route('/appel/<int:course_id>', methods=["GET"])
 @login_required
-#@role_required('teacher')
+@role_required('teacher')
 def appel(course_id):
     course = Course.query.get_or_404(course_id)
     # --- SÉCURITÉ TEMPORELLE ---
@@ -36,6 +36,7 @@ def appel(course_id):
 
 @main_bp.route('/appel/<int:course_id>/recap', methods=["GET"])
 @login_required
+@role_required('teacher')
 def recap(course_id):
     course = Course.query.get_or_404(course_id)
     return render_template('recap.html', course_id=course_id, is_validated=course.is_validated())
@@ -43,7 +44,7 @@ def recap(course_id):
 # Interface administrateur pour visualiser les absences
 @main_bp.route('/admin/absences')
 @login_required
-#@role_required('admin')
+@role_required('admin')
 def admin_absences():
     # Récupération des paramètres de filtrage
     etudiant_search = request.args.get('etudiant', '').strip()
