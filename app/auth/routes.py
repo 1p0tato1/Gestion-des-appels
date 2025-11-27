@@ -1,9 +1,10 @@
 from flask import render_template, redirect, url_for, request, jsonify
-from flask_login import login_user, logout_user, current_user
+from flask_login import login_user, logout_user, current_user, login_required
 from sqlalchemy import select
 from . import auth_bp
 from .. import db
 from..models import User
+
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
@@ -29,3 +30,8 @@ def login():
         else:
             return jsonify({'status': 'error', 'message': 'Email ou mot de passe incorrect.'}), 401
     
+@auth_bp.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('auth.login'))
