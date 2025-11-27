@@ -9,6 +9,7 @@ from ..models import *
 
 
 @api_bp.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
+@login_required
 def appel_api(course_id):
     if request.method == "GET":
 
@@ -77,28 +78,6 @@ def appel_api(course_id):
             return jsonify({'message': f"Erreur serveur lors de la mise à jour: {str(e)}"}), 500
     
     return jsonify({'message': 'Méthode non autorisée'}), 405
-
-
-# API pour récupérer les données d'absence
-@api_bp.route('/api/absences', methods=['GET'])
-def api_absences():
-    attendances = Attendance.query.options(
-        joinedload(Attendance.student),
-        joinedload(Attendance.course).joinedload(Course.teacher)
-    ).all()
-
-    absences_data = [
-        {
-            'date': att.course.start_time.strftime('%Y-%m-%d'),
-            'course': att.course.module_name,
-            'student': f"{att.student.first_name} {att.student.last_name}",
-            'teacher': f"{att.course.teacher.first_name} {att.course.teacher.last_name}"
-        }
-        for att in attendances
-    ]
-
-    return jsonify(absences_data), 200
-
 
 @api_bp.route('/api/appels/valider', methods=['POST'])
 @login_required
