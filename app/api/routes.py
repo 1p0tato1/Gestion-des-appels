@@ -1,7 +1,7 @@
 from flask import request, jsonify
-from sqlalchemy import select, join, update
-from sqlalchemy.orm import joinedload
+from sqlalchemy import select
 from flask_login import login_required
+from ..auth.authorization import role_required
 import os
 from . import api_bp
 from .. import db
@@ -10,6 +10,7 @@ from ..models import *
 
 @api_bp.route('/api/appel/<int:course_id>', methods=["GET", "POST"])
 @login_required
+@role_required('teacher')
 def appel_api(course_id):
     if request.method == "GET":
 
@@ -81,6 +82,7 @@ def appel_api(course_id):
 
 @api_bp.route('/api/appels/valider', methods=['POST'])
 @login_required
+@role_required('teacher')
 def valider_appel():
     data = request.get_json()
     course_id = data.get('course_id')

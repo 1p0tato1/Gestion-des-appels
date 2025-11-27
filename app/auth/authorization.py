@@ -1,5 +1,5 @@
 from functools import wraps
-from flask import redirect, url_for
+from flask import redirect, url_for, request, jsonify, abort
 from flask_login import current_user
 
 def role_required(*required_roles):
@@ -11,8 +11,10 @@ def role_required(*required_roles):
 
             # Vérifie si l'utilisateur possède AU MOINS un des rôles requis
             if not any(required in user_role_names for required in required_roles):
-                return redirect(url_for('main.home'))
-
+                if request.path.startswith("/api/"):
+                    return jsonify({"error": "Forbidden"}), 403
+                return abort(403)  
+            
             return f(*args, **kwargs)
         return wrapper
     return decorator
