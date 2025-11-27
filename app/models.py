@@ -82,14 +82,14 @@ class Course(db.Model):
     attendances = db.relationship('Attendance', backref='course', lazy=True)
 
     def is_validated(self):
-        """Vérifie si l'appel a été validé pour ce cours."""
+        #Vérifie si l'appel a été validé pour ce cours.
         for att in self.attendances:
             if att.is_validated:
                 return True
         return False
 
     def is_open_for_attendance(self):
-        """Renvoie True si l'heure actuelle est comprise entre Début-30min et Fin du cours et non validé."""
+        # Renvoie True si l'heure actuelle est comprise entre Début-30min et Fin du cours et non validé.
         if self.is_validated():
             return False
 

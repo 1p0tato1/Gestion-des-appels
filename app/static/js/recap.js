@@ -3,6 +3,7 @@ import { fetchStudents } from "./fetch_students.js";
 
 const studentsContainer = document.getElementById("students-container");
 const courseId = window.courseId; // Defined in the HTML template
+let allStudents = [];
 
 function createCard(student) {
     const col = document.createElement("div");
@@ -92,8 +93,6 @@ async function changeStatus(student, btn) {
     checkValidationStatus();
 }
 
-let allStudents = [];
-
 async function renderStudents() {
     allStudents = await fetchStudents();
     if (allStudents.length === 0) {
@@ -112,32 +111,47 @@ async function renderStudents() {
     checkValidationStatus();
 }
 
-function checkValidationStatus() {
+async function checkValidationStatus() {
     const btnValidate = document.querySelector(".btn-validate");
     if (!btnValidate) return;
 
-    // Si déjà validé, on désactive le bouton
     if (window.isValidated) {
         btnValidate.disabled = true;
         btnValidate.textContent = "Appel déjà validé";
+        btnValidate.classList.remove("btn-primary");
         btnValidate.classList.add("btn-secondary");
-        btnValidate.classList.remove("btn-primary"); // Remove default styles if needed
         return;
     }
 
-    // Vérifier si TOUS les étudiants ont un statut défini (non null/undefined)
-    // Note: "present" ou "absent" sont les statuts gérés ici.
-    const allHaveStatus = allStudents.every(s => s.current_status && s.current_status !== "Inconnu");
+    try {
+        // On demande au serveur si l'appel est validable
+        const response = await fetch('/api/appels/valider', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ course_id: courseId })
+        });
+        const result = await response.json();
 
-    btnValidate.disabled = !allHaveStatus;
-    if (!allHaveStatus) {
-        btnValidate.classList.add("disabled");
-        btnValidate.title = "Tous les étudiants doivent avoir un statut pour valider.";
-    } else {
-        btnValidate.classList.remove("disabled");
-        btnValidate.title = "";
+        // On active/désactive le bouton selon `validable`
+        btnValidate.disabled = !result.validable;
+        btnValidate.title = result.message || "";
+
+        if (result.validable) {
+            btnValidate.disabled = false;
+            btnValidate.classList.add("btn-primary");
+            btnValidate.classList.remove("btn-secondary");
+            btnValidate.textContent = "Valider l'appel";
+        } else {
+            btnValidate.disabled = true;
+            btnValidate.classList.add("btn-secondary");
+            btnValidate.classList.remove("btn-primary");
+            btnValidate.textContent = "Appel incomplet";
+        }
+    } catch (error) {
+        console.error("Erreur check validation:", error);
     }
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
     renderStudents();

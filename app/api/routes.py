@@ -78,35 +78,6 @@ def appel_api(course_id):
     
     return jsonify({'message': 'Méthode non autorisée'}), 405
 
-# API pour basculer le statut justifié/non justifié
-@api_bp.route('/api/absences/<int:Attendance_id>/toggle-justified', methods=['POST'])
-def toggle_justified(attendance_id):
-    try:
-        # Récupérer l'enregistrement d'absence
-        att = db.session.query(Attendance).filter(Attendance.id == attendance_id).first()
-        
-        if not att:
-            return jsonify({'error': 'Absence non trouvée'}), 404
-        
-        # Basculer entre Absent et Absent Justifie
-        if att.status == 'Absent':
-            att.status = 'Absent Justifie'
-        elif att.status == 'Absent Justifie':
-            att.status = 'Absent'
-        else:
-            return jsonify({'error': 'Le statut doit être Absent ou Absent Justifie'}), 400
-        
-        db.session.commit()
-        
-        return jsonify({
-            'success': True,
-            'new_status': att.status
-        }), 200
-        
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': str(e)}), 500
-
 
 # API pour récupérer les données d'absence
 @api_bp.route('/api/absences', methods=['GET'])
@@ -142,23 +113,30 @@ def valider_appel():
     if not course:
         return jsonify({'message': 'Cours introuvable'}), 404
 
-    # 🔹 Récupérer tous les étudiants du cours via les groupes (lazy='dynamic' géré)
+    # 🔹 Récupérer tous les étudiants du cours via les groupes
     all_students = {student for group in course.groups for student in group.students.all()}
 
     # 🔹 Vérifier que tous les étudiants ont un statut
-    missing_students = [
-        s.id for s in all_students
-        if not any(att.student_id == s.id and att.status for att in course.attendances)
-    ]
-    if missing_students:
-        return jsonify({'message': 'Tous les étudiants doivent avoir un statut avant de valider.'}), 400
+    missing_students = any(
+    not any(att.student_id == s.id and att.status is not None for att in course.attendances)
+    for s in all_students)
 
-    # 🔹 Valider l'appel
+    # 🔹 Si tous n'ont pas de statut, on renvoie l'état sans erreur HTTP
+    if missing_students:
+        return jsonify({
+            'validable': False,
+            'message': 'Certains étudiants n’ont pas encore de statut.',
+        }), 200  
+
+    # 🔹 Sinon, on valide l'appel
     try:
         for att in course.attendances:
             att.is_validated = True
         db.session.commit()
-        return jsonify({'message': 'Appel validé avec succès'}), 200
+        return jsonify({
+            'validable': True,
+            'message': 'Appel validé avec succès.'
+        }), 200
     except Exception as e:
         db.session.rollback()
         return jsonify({'message': f'Erreur lors de la validation: {str(e)}'}), 500
