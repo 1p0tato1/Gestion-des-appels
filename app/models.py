@@ -7,7 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 user_roles = db.Table(
     'user_roles',
     db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
-    db.Column('role_id', db.Integer, db.ForeignKey('roles.id'), primary_key=True)
+    db.Column('role_id', db.Integer, db.ForeignKey('role.id'), primary_key=True)
 )
 
 student_groups = db.Table(
@@ -24,9 +24,9 @@ course_groups = db.Table(
 
 
 class Role(db.Model):
-    __tablename__ = 'roles'
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), unique=True, nullable=False)
+    __tablename__ = 'role'
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    name = db.Column(db.String(100))
 
 class User(UserMixin, db.Model):
     __tablename__ = 'users'

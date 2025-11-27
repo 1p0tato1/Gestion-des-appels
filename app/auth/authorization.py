@@ -6,7 +6,6 @@ def role_required(*required_roles):
     def decorator(f):
         @wraps(f)
         def wrapper(*args, **kwargs):
-            
             # Liste des noms de rôles de l'utilisateur
             user_role_names = [role.name for role in current_user.roles]
 
