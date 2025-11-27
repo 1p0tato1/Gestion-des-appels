@@ -31,7 +31,7 @@ function showEmptyState() { // Si aucun étudiant
 
 function redirectToRecap() {
     // redirect vers la page d'appel terminé avec le course_id
-    window.location.href = `/appel/${courseId}/recap`;
+    window.location.href = `/teacher/appel/${courseId}/recap`;
 }
 
 function showPhoto(card, photo) {

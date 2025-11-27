@@ -9,7 +9,7 @@ from..models import User
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('main.index'))
+        return redirect(url_for('main.home'))
     
     if request.method == 'GET':
         return render_template('login.html')
@@ -25,7 +25,7 @@ def login():
             
             next_page = request.form.get('next')
             if not next_page or not next_page.startswith('/'):
-                next_page = url_for('main.index')
+                next_page = url_for('main.home')
             return jsonify({'next_page': next_page}), 200
         else:
             return jsonify({'status': 'error', 'message': 'Email ou mot de passe incorrect.'}), 401
