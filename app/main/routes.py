@@ -21,8 +21,9 @@ def home():
 @login_required
 @role_required('teacher')
 def teacher():
-    current_teacher_id = 1
-    my_courses = Course.query.filter_by(teacher_id=current_teacher_id).order_by(Course.start_time).all()
+    teacher = Teacher.query.filter_by(user_id=current_user.id).first()
+    teacher_id = teacher.id if teacher else None
+    my_courses = Course.query.filter_by(teacher_id=teacher_id).order_by(Course.start_time).all()
     return render_template(
         'index.html',
         courses=my_courses,
